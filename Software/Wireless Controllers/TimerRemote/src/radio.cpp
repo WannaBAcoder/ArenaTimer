@@ -3,6 +3,7 @@
 #include "rfConfig.h"
 #include "radioFlash.h"
 #include <Arduino.h>
+#include <stdlib.h>
 #include <string.h>
 
 // USART1: PA9 (TX, -> module LPRXD) / PA10 (RX, <- module TXD)
@@ -10,8 +11,34 @@ static HardwareSerial radioSerial(PIN_RADIO_RX, PIN_RADIO_TX);
 // One-way debug output only, to J2 pin 5. No RX wired, hence NC.
 static HardwareSerial debugSerial(NC, PIN_DEBUG_TX);
 
+// P2P firmware version this build expects the module to run. Must match
+// BRIDGE_FW_VERSION in Software/RA08H_p2p_bridge/src/main.c, and radio_image.h
+// must be regenerated from that build (tools/embed_radio_image.py). A module
+// with an older (or no) version is re-flashed at boot.
+#define RADIO_FW_VERSION 2
+
+// How long to wait after the wake-up byte before the real command. The module
+// wakes from STOP3 in about a millisecond or two; raise this if commands to a
+// sleeping radio come back with no reply.
+#ifndef RADIO_WAKE_MS
+#define RADIO_WAKE_MS 5
+#endif
+
+static bool radioSleepActive = false; // module is in AT+SLEEP=1 mode: wake it before each command
+
 HardwareSerial& radioPort() { return radioSerial; }
 HardwareSerial& debugPort() { return debugSerial; }
+
+// Re-opens both UARTs. Their baud-rate generators are set from the system clock
+// when begin() runs, so this must follow any change to that clock.
+void radioSerialsReinit() {
+    debugSerial.flush();
+    debugSerial.end();
+    debugSerial.begin(115200);
+    radioSerial.flush();
+    radioSerial.end();
+    radioSerial.begin(RADIO_BAUD);
+}
 
 // Sends one boot-time AT command, retrying briefly rather than trusting a
 // single fixed delay: the radio's own boot sequence (oscillator startup,
@@ -70,6 +97,28 @@ static bool radioIsP2p() {
     return false;
 }
 
+// Version of the P2P firmware in the module (AT+VER?), or -1 if it does not
+// say: images older than version 2 do not know the command and answer ERROR.
+static int radioFwVersion() {
+    char resp[64];
+    for (int attempt = 0; attempt < 3; attempt++) {
+        while (radioSerial.available()) radioSerial.read();
+        radioSerial.print("AT+VER?\r\n");
+        size_t n = 0;
+        uint32_t start = millis();
+        while (millis() - start < 250 && n < sizeof(resp) - 1) {
+            if (radioSerial.available()) resp[n++] = radioSerial.read();
+            else __WFI();
+        }
+        resp[n] = '\0';
+        const char* tag = strstr(resp, "+VER:");
+        if (tag != nullptr) return atoi(tag + 5);
+        if (strstr(resp, "ERROR") != nullptr) return -1; // it answered, it just predates the command
+        delay(100);
+    }
+    return -1;
+}
+
 bool radioInit() {
     debugSerial.begin(115200);
     // 9600, not 115200: the module's AT interface sits on its LPUART, whose
@@ -79,9 +128,22 @@ bool radioInit() {
 
     resetRadio();
 
-    if (!radioIsP2p()) {
-        debugSerial.println("[radio] no P2P firmware detected");
-        if (!radioFlashFirmware()) return false;
+    // Flash the embedded image if the module has no P2P firmware at all, or an
+    // older version than this build expects. An outdated image that answers is
+    // still usable, so a failed update of one of those is not fatal.
+    const bool p2p = radioIsP2p();
+    const int fwVer = p2p ? radioFwVersion() : -1;
+    if (!p2p || fwVer < RADIO_FW_VERSION) {
+        if (!p2p) {
+            debugSerial.println("[radio] no P2P firmware detected");
+        } else {
+            debugSerial.print("[radio] firmware v");
+            debugSerial.print(fwVer);
+            debugSerial.print(" in the module, v");
+            debugSerial.print(RADIO_FW_VERSION);
+            debugSerial.println(" embedded: updating");
+        }
+        if (!radioFlashFirmware() && !p2p) return false;
         resetRadio();
         if (!radioIsP2p()) {
             debugSerial.println("[radio] still no answer after flashing");
@@ -101,11 +163,34 @@ bool radioInit() {
     snprintf(rxModeCmd, sizeof(rxModeCmd), "AT+RXMODE=%d", RF_RX_MODE);
     ok = sendBootCommandWithRetry(rxModeCmd, "RXMODE") && ok;
 
+#if RF_IDLE_SLEEP
+    // Let the module's MCU sleep between commands. One try, and not fatal: the
+    // radio is already up and configured, so a refusal just leaves it awake
+    // (and every command goes out without the wake-up prelude).
+    if (RF_RX_MODE == 0) {
+        char resp[32];
+        radioSendATCommand("AT+SLEEP=1", resp, sizeof(resp), 300);
+        radioSleepActive = (strstr(resp, "OK") != nullptr);
+        debugSerial.println(radioSleepActive ? "[radio] idle sleep ON (STOP3 between commands)"
+                                             : "[radio] idle sleep not available, radio stays awake");
+    }
+#endif
+
     debugSerial.println("[radio] init complete");
     return ok;
 }
 
+// Rouses a sleeping module (see AT+SLEEP in the bridge): the start bit of the
+// first byte wakes it but the first byte or two can be lost while it does, so
+// send an empty line (ignored by the bridge) and give it a moment.
+static void radioWake() {
+    radioSerial.print("\r\n");
+    radioSerial.flush();
+    delay(RADIO_WAKE_MS);
+}
+
 size_t radioSendATCommand(const char* cmd, char* respBuf, size_t bufLen, uint32_t timeoutMs) {
+    if (radioSleepActive) radioWake();
     while (radioSerial.available()) radioSerial.read(); // flush stale bytes
 
     radioSerial.print(cmd);
@@ -126,6 +211,8 @@ size_t radioSendATCommand(const char* cmd, char* respBuf, size_t bufLen, uint32_
             if (received >= 2 && respBuf[received - 2] == '\r' && respBuf[received - 1] == '\n') {
                 break;
             }
+        } else {
+            __WFI(); // the UART or the 1 ms tick wakes it; no need to spin
         }
     }
     respBuf[received] = '\0';

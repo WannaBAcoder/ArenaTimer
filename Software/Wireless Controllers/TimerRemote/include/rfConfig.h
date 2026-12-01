@@ -24,4 +24,11 @@
 // stay at 1 - it is the side that listens.)
 #define RF_RX_MODE 0 // 0 = TX-only (sleep between sends), 1 = continuous RX
 
+// Let the RA-08H's own MCU sleep (STOP3) while idle instead of busy-polling its
+// UART - about 4 mA on a remote. Needs RF_RX_MODE 0 and radio firmware v2+
+// (AT+SLEEP). Costs a few ms per command: the radio has to wake, so every
+// command is preceded by a wake-up byte and a short wait (RADIO_WAKE_MS in
+// radio.cpp). Set to 0 to go back to the always-awake radio.
+#define RF_IDLE_SLEEP 1
+
 #endif

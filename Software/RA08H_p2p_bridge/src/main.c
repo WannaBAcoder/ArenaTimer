@@ -40,6 +40,23 @@
 // feature), and this firmware already relies on that exact Sleep()->next
 // action transition after every completed TX (see OnTxDone below).
 //
+// Also runtime-adjustable: whether the ASR6601 itself sleeps while idle. The
+// SX1262 already sleeps in TX-only mode, but this loop used to spin the
+// module's Cortex-M4 flat out waiting for the next byte (~4 mA on a remote).
+//   host -> radio:  AT+SLEEP=<0|1>\n    0 = busy-poll (default, as before)
+//                                       1 = sleep in STOP3 between commands
+//   radio -> host:  OK\r\n   or ERROR\r\n
+//   host -> radio:  AT+SLEEP?\n         -> +SLEEP: <n>\r\nOK\r\n
+// Only takes effect together with AT+RXMODE=0 (a radio that must listen never
+// sleeps). The LPUART RX start bit wakes it, but the first byte or two of a
+// command can be lost while it wakes: the host sends "\r\n" first (an empty
+// line is ignored) and waits a few ms before the real command.
+//
+// Firmware version, so a host can tell when the radio holds an older image
+// than the one it carries and re-flash it:
+//   host -> radio:  AT+VER?\n           -> +VER: <n>\r\nOK\r\n
+// (images older than version 2 do not know the command and answer ERROR)
+//
 // Runs identically on both the remote and timer boards - which side is
 // "remote" vs "timer" is entirely a host-MCU concern, not a radio concern.
 //
@@ -62,7 +79,12 @@
 #include "tremo_rcc.h"
 #include "tremo_pwr.h"
 #include "tremo_delay.h"
+#include "tremo_rtc.h"
 #include "rtc-board.h"
+
+// Bump when a host needs to re-flash the radio to get new behaviour. The remote
+// (TimerRemote/src/radio.cpp, RADIO_FW_VERSION) compares against this.
+#define BRIDGE_FW_VERSION 2
 
 #if defined( REGION_US915 )
 #define RF_FREQUENCY 915000000
@@ -104,6 +126,13 @@
 #define MAX_PAYLOAD 32
 #define CMD_BUF_LEN 96
 
+// A partly received command line that stalls this long is thrown away, so line
+// noise can never leave the bridge awake waiting for a newline that won't come.
+#define CMD_STALE_MS 200
+
+// AT+SLEEP default: off = the original always-polling behaviour.
+#define DEFAULT_IDLE_SLEEP 0
+
 static RadioEvents_t RadioEvents;
 
 // Live RF config, RAM-only (see AT+RFCFG in the header comment).
@@ -112,6 +141,7 @@ static uint8_t currentSF    = DEFAULT_LORA_SPREADING_FACTOR;
 static uint8_t currentBW    = DEFAULT_LORA_BANDWIDTH;
 static uint8_t currentCR    = DEFAULT_LORA_CODINGRATE;
 static uint8_t currentRxMode = DEFAULT_RX_MODE;
+static uint8_t currentIdleSleep = DEFAULT_IDLE_SLEEP;
 
 static uint8_t RxPayload[MAX_PAYLOAD];
 static uint16_t RxPayloadSize = 0;
@@ -203,14 +233,19 @@ void OnRxError(void)
 // Applies currentPower/currentSF/currentBW/currentCR to the radio, then
 // re-arms receive or sleeps per currentRxMode. Called once at boot with the
 // DEFAULT_* values, and again whenever AT+RFCFG changes them.
-static void applyRadioConfig(void)
+static void applyTxConfig(void)
 {
-    Radio.Sleep();
-
     Radio.SetTxConfig(MODEM_LORA, currentPower, 0, currentBW,
                        currentSF, currentCR,
                        LORA_PREAMBLE_LENGTH, LORA_FIX_LENGTH_PAYLOAD_ON,
                        true, 0, 0, LORA_IQ_INVERSION_ON, 3000);
+}
+
+static void applyRadioConfig(void)
+{
+    Radio.Sleep();
+
+    applyTxConfig();
 
     Radio.SetRxConfig(MODEM_LORA, currentBW, currentSF,
                        currentCR, 0, LORA_PREAMBLE_LENGTH,
@@ -235,13 +270,19 @@ static void lpuart_init_step(void)
     lpuart_cfg.data_width       = LPUART_DATA_8BIT;
     lpuart_cfg.parity           = LPUART_PARITY_NONE;
     lpuart_cfg.stop_bits        = LPUART_STOP_1BIT;
-    lpuart_cfg.low_level_wakeup = false;
+    // Low-level wake-up lets the RX start bit wake the core from STOP3 (used
+    // only when AT+SLEEP=1; harmless while the core is running).
+    lpuart_cfg.low_level_wakeup = true;
     lpuart_cfg.start_wakeup     = false;
     lpuart_cfg.rx_done_wakeup   = false;
     lpuart_init(LPUART, &lpuart_cfg);
     printf("CKPT: lpuart_init done\r\n");
     lpuart_config_tx(LPUART, false);
     lpuart_config_rx(LPUART, true);
+    // The RX-not-empty interrupt stays masked except while sleeping (see
+    // idleSleep()); the vector itself must be enabled for it to wake the core.
+    NVIC_SetPriority(LPUART_IRQn, 2);
+    NVIC_EnableIRQ(LPUART_IRQn);
     printf("CKPT: lpuart config done\r\n");
 }
 
@@ -299,6 +340,13 @@ static void handleTxCommand(const char* line, const char* prefix, size_t prefixL
     }
 
     printf("OK\r\n");
+    // After STOP3 the radio is configured again before every send, the way the
+    // SDK's own LoRa stack does, instead of trusting its state to have
+    // survived the sleep.
+    if (currentIdleSleep) {
+        Radio.SetChannel(RF_FREQUENCY);
+        applyTxConfig();
+    }
     Radio.Send(payload, (uint8_t)payloadLen);
     (void)prefix;
 }
@@ -370,6 +418,19 @@ static void handleRxModeSet(const char* args)
     printf("OK\r\n");
 }
 
+static void handleSleepSet(const char* args)
+{
+    int mode;
+    const char* p = args;
+    if (!parseNextInt(&p, &mode) || (mode != 0 && mode != 1)) {
+        printf("ERROR\r\n");
+        return;
+    }
+
+    currentIdleSleep = (uint8_t)mode;
+    printf("OK\r\n");
+}
+
 static void handleCommand(const char* line)
 {
     static const char txPrefix[]       = "AT+TEST=TXLRPKT,\"";
@@ -377,6 +438,26 @@ static void handleCommand(const char* line)
     static const char rfCfgQuery[]     = "AT+RFCFG?";
     static const char rxModeSetPrefix[] = "AT+RXMODE=";
     static const char rxModeQuery[]     = "AT+RXMODE?";
+    static const char sleepSetPrefix[] = "AT+SLEEP=";
+    static const char sleepQuery[]     = "AT+SLEEP?";
+    static const char verQuery[]       = "AT+VER?";
+
+    if (strcmp(line, verQuery) == 0) {
+        printf("+VER: %d\r\n", (int)BRIDGE_FW_VERSION);
+        printf("OK\r\n");
+        return;
+    }
+
+    if (strcmp(line, sleepQuery) == 0) {
+        printf("+SLEEP: %d\r\n", (int)currentIdleSleep);
+        printf("OK\r\n");
+        return;
+    }
+
+    if (strncmp(line, sleepSetPrefix, sizeof(sleepSetPrefix) - 1) == 0) {
+        handleSleepSet(line + sizeof(sleepSetPrefix) - 1);
+        return;
+    }
 
     if (strncmp(line, txPrefix, sizeof(txPrefix) - 1) == 0) {
         handleTxCommand(line, txPrefix, sizeof(txPrefix) - 1);
@@ -407,6 +488,42 @@ static void handleCommand(const char* line)
     }
 
     printf("ERROR\r\n");
+}
+
+// True when nothing is going on and the module may sleep: the host asked for it
+// (AT+SLEEP=1), the radio is not meant to listen (TX-only), nothing is half
+// received or waiting to be printed, and the SX1262 is idle (not mid-TX).
+static bool idleSleepAllowed(void)
+{
+    return currentIdleSleep && currentRxMode == RXMODE_TX_ONLY && !RxPending &&
+           cmdLen == 0 && Radio.GetStatus() == RF_IDLE;
+}
+
+// Sleeps the ASR6601 in STOP3 until the host's next byte (LPUART RX start bit)
+// or any other interrupt (an RTC timer) wakes it. SRAM and the peripheral
+// configuration survive STOP3; the SX1262 was put to sleep by Radio.Sleep().
+// The sequence follows the SDK's own examples (lpuart_wakeup_stop, lora_test).
+static void idleSleep(void)
+{
+    // UART0's clock stops in STOP3: let the last response byte finish leaving.
+    while (uart_get_flag_status(CONFIG_DEBUG_UART, UART_FLAG_BUSY)) {
+    }
+
+    // Park the shared TX line high (the UART idle level) as a plain GPIO while
+    // the UART is stopped, so the host never sees a glitch or a floating line.
+    gpio_set_iomux(GPIOB, GPIO_PIN_1, 0);
+    gpio_init(GPIOB, GPIO_PIN_1, GPIO_MODE_OUTPUT_PP_HIGH);
+
+    // Arm the RX interrupt, then re-check: a byte that landed meanwhile leaves
+    // it pending, so the WFI below returns immediately rather than missing it.
+    lpuart_config_interrupt(LPUART, LPUART_CR1_RX_NOT_EMPTY_INT, ENABLE);
+    if (!lpuart_get_rx_not_empty_status(LPUART) && !RxPending && Radio.GetStatus() == RF_IDLE) {
+        rtc_check_syn();
+        pwr_deepsleep_wfi(PWR_LP_MODE_STOP3);
+    }
+    lpuart_config_interrupt(LPUART, LPUART_CR1_RX_NOT_EMPTY_INT, DISABLE);
+
+    gpio_set_iomux(GPIOB, GPIO_PIN_1, 1); // back to UART0_TX
 }
 
 int main(void)
@@ -450,9 +567,13 @@ int main(void)
 
     printf("READY\r\n");
 
+    TimerTime_t lastByteTime = 0;
+
     while (1) {
+        bool gotByte = false;
         while (lpuart_get_rx_not_empty_status(LPUART)) {
             char c = (char)lpuart_receive_data(LPUART);
+            gotByte = true;
             if (c == '\n') {
                 cmdBuf[cmdLen] = '\0';
                 if (cmdLen > 0) {
@@ -463,6 +584,11 @@ int main(void)
                 cmdBuf[cmdLen++] = c;
             }
         }
+        if (gotByte) {
+            lastByteTime = TimerGetCurrentTime();
+        } else if (cmdLen > 0 && TimerGetElapsedTime(lastByteTime) > CMD_STALE_MS) {
+            cmdLen = 0; // stalled fragment (noise, or a host reset mid-line): drop it
+        }
 
         if (RxPending) {
             RxPending = false;
@@ -472,6 +598,10 @@ int main(void)
         }
 
         Radio.IrqProcess();
+
+        if (idleSleepAllowed()) {
+            idleSleep();
+        }
     }
 }
 

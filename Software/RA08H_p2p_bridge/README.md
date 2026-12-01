@@ -89,6 +89,33 @@ remote's `rfConfig.h` once confirmed worthwhile, and reflash just that
 board's STM32/ESP32 — no radio reflash needed, same firmware image runs
 either mode.
 
+## Idle sleep and firmware version
+
+```
+host -> radio:  AT+SLEEP=<0|1>\n          radio -> host:  OK / ERROR
+host -> radio:  AT+SLEEP?\n               radio -> host:  +SLEEP: <n>\r\nOK
+host -> radio:  AT+VER?\n                 radio -> host:  +VER: <n>\r\nOK
+```
+
+`AT+SLEEP=1` lets the ASR6601 itself sleep in STOP3 between commands instead of
+spinning in its main loop (which costs about 4 mA on a remote even though the
+SX1262 is asleep). Default 0, RAM-only like the other settings. It only takes
+effect together with `AT+RXMODE=0`; a radio that has to listen never sleeps.
+Waking works off the LPUART RX start bit, but the first byte or two of the
+command can be lost while the core wakes, so the host sends `"\r\n"` (an empty
+line is ignored) and waits a few ms before the real command - see `radioWake()`
+in `TimerRemote/src/radio.cpp`. Before every send in this mode the radio is
+re-configured (channel + TX config) rather than trusting its state to have
+survived the sleep. A half-received command line that stalls for 200 ms is
+discarded in every mode.
+
+`AT+VER?` returns `BRIDGE_FW_VERSION`; images older than v2 answer `ERROR`. The
+remote compares it with its embedded image and re-flashes the radio when it is
+older, so new bridge firmware reaches every remote on its next boot.
+
+**Not yet verified on hardware:** STOP3 entry and wake, the wake-up prelude timing
+(`RADIO_WAKE_MS`), and the idle current.
+
 ## Radio configuration (power-on defaults)
 
 | setting | value |
@@ -115,15 +142,24 @@ interface runs on the LPUART, whose baud rate cannot exceed 9600.
 
 ## Building
 
-Needs the Ai-Thinker SDK (`Ai-Thinker-Open/Ai-Thinker-LoRaWAN-Ra-08`). Drop
-this directory in as `projects/ASR6601CB-EVAL/examples/lora/p2p_bridge`, then
-from Git Bash:
+Needs the ASR6601 SDK. The Ai-Thinker copy (`Ai-Thinker-Open/Ai-Thinker-LoRaWAN-Ra-08`)
+has been taken down from GitHub; the chip vendor's own repo,
+`https://github.com/asrlora/asr_lora_6601`, has the same layout and builds this
+project. It lives on the dev machine at `C:\Users\vinni\Documents\GitHub\asr_lora_6601`
+(outside this repo; re-clone it if it is ever lost). The project builds in
+place - it does not need to be dropped into the SDK tree. From Git Bash:
 
 ```bash
-export TREMO_SDK_PATH=/path/to/Ai-Thinker-LoRaWAN-Ra-08
+export TREMO_SDK_PATH=/c/Users/vinni/Documents/GitHub/asr_lora_6601
 export PATH="$PATH:$HOME/.platformio/packages/toolchain-gccarmnoneeabi/bin:/c/ProgramData/chocolatey/bin"
 make
+cp out/RA08H_p2p_bridge.bin p2p_bridge.bin   # the tracked prebuilt image
 ```
+
+The output goes to `out/` (git-ignored). After updating `p2p_bridge.bin`, run
+`python "../Wireless Controllers/TimerRemote/tools/embed_radio_image.py"` so the
+remote carries the new image; bump `BRIDGE_FW_VERSION` here and `RADIO_FW_VERSION`
+in `TimerRemote/src/radio.cpp` together when a remote must re-flash its radio.
 
 No WSL required — PlatformIO's bundled `toolchain-gccarmnoneeabi` (xPack GNU
 Arm Embedded GCC) plus chocolatey's `make` build it natively on Windows, which

@@ -89,6 +89,6 @@ void waitMs(uint32_t ms) {
     uint32_t start = millis();
     while (millis() - start < ms) {
         IWatchdog.reload();
-        delay(1);
+        __WFI(); // sleep until the next 1 ms tick (or any interrupt) instead of spinning
     }
 }

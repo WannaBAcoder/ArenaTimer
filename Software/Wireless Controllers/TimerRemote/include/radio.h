@@ -37,4 +37,8 @@ HardwareSerial& radioPort();
 // Debug line on J2 pin 5.
 HardwareSerial& debugPort();
 
+// Re-opens the radio and debug UARTs at their normal baud rates. Call after the
+// system clock has changed (see lowPowerSetClock).
+void radioSerialsReinit();
+
 #endif

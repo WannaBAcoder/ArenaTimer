@@ -70,6 +70,8 @@ static bool ra1Fitted = false; // raw jumper states, kept for the boot telemetry
 static bool rb1Fitted = false;
 static uint32_t triggerMs = 0; // when the current press (or release, for the power button) was first seen
 static uint32_t txCount = 0;
+static uint32_t wakesRtc = 0;    // STOP wake-ups by cause, for the [batt] line
+static uint32_t wakesButton = 0;
 
 // ---- telemetry ---------------------------------------------------------------
 // Timestamped event log on the J2 debug UART (115200, TX only): every button
@@ -328,8 +330,9 @@ static void batteryMonitor() {
     bool wasLow = lowBattery;
     if (!lowBattery && mv < BATT_LOW_WARN_MV) lowBattery = true;
     else if (lowBattery && mv > BATT_LOW_CLEAR_MV) lowBattery = false;
-    tlog("[batt] %u mV%s | idle %lu s | tx so far %lu", mv, lowBattery ? " LOW" : "",
-         (unsigned long)((millis() - lastActivityMs) / 1000UL), (unsigned long)txCount);
+    tlog("[batt] %u mV%s | idle %lu s | tx %lu | wakes rtc %lu btn %lu", mv, lowBattery ? " LOW" : "",
+         (unsigned long)((millis() - lastActivityMs) / 1000UL), (unsigned long)txCount, (unsigned long)wakesRtc,
+         (unsigned long)wakesButton);
     if (lowBattery != wasLow) tlog("[batt] low-battery LED warning %s", lowBattery ? "ON" : "OFF");
 
     if (mv < BATT_SHUTDOWN_MV) {
@@ -344,19 +347,12 @@ static void batteryMonitor() {
     }
 }
 
-// ~1Hz short flash while the battery is low. Only touches the LED when its
-// state needs to change.
-static void lowBatteryLed() {
-    static bool lit = false;
-    if (!lowBattery) {
-        if (lit) { ledOff(); lit = false; }
-        return;
-    }
-    bool want = (millis() % 1000) < 100;
-    if (want != lit) {
-        lit = want;
-        if (want) ledOn(); else ledOff();
-    }
+// Short LED flash while the battery is low. The main loop wakes once a second
+// in that state (see loop()), so this gives the ~1 Hz warning flash.
+static void lowBatteryPulse() {
+    ledOn();
+    waitMs(100);
+    ledOff();
 }
 
 static void statusTick() {
@@ -430,6 +426,12 @@ void setup() {
     while (powerButtonDown()) waitMs(5);
     waitMs(DEBOUNCE_MS);
 
+    // Boot is done at the fast default clock (the radio flasher needs it); from
+    // here on the CPU only ever polls, so drop the clock. Re-opens the UARTs.
+    lowPowerSetClock();
+    tlog("[boot] clock %lu MHz, idle mode %s, wake every %lu ms", (unsigned long)(lowPowerClockHz() / 1000000UL),
+         lowPowerModeName(), (unsigned long)LOWPOWER_WAKE_MS);
+
     ledOff();
     waitMs(150);
     ledBlink(1, 150, 0);
@@ -477,7 +479,14 @@ void loop() {
     }
 
     batteryMonitor();
-    lowBatteryLed();
     statusTick();
-    lowPowerSleep();
+    if (lowBattery) lowBatteryPulse();
+
+    // Sleep until a button or the RTC wake-up timer (every few seconds, every
+    // second while the low-battery LED is pulsing). See lowpower.h.
+    switch (lowPowerSleep(lowBattery ? 1000UL : LOWPOWER_WAKE_MS)) {
+    case WAKE_RTC: wakesRtc++; break;
+    case WAKE_BUTTON: wakesButton++; break;
+    default: break;
+    }
 }

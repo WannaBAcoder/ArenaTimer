@@ -1,5 +1,6 @@
 
 #include "tremo_it.h"
+#include "tremo_lpuart.h"
 
 extern void RadioOnDioIrq(void);
 extern void RtcOnIrq(void);
@@ -109,4 +110,12 @@ void LORA_IRQHandler()
 void RTC_IRQHandler(void)
 {
     RtcOnIrq();
+}
+
+// Only exists to wake the core from STOP3 when the host starts talking (see
+// idleSleep() in main.c); the main loop reads the byte itself. The RX-not-empty
+// interrupt is masked here so the still-set flag cannot re-trigger it.
+void LPUART_IRQHandler(void)
+{
+    lpuart_config_interrupt(LPUART, LPUART_CR1_RX_NOT_EMPTY_INT, DISABLE);
 }
