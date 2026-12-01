@@ -38,6 +38,18 @@ uint16_t loraBatteryMv(uint8_t role);
 // from the paired LoRa remote with that role, or -1 if never since boot.
 int32_t loraSecondsSinceHeard(uint8_t role);
 
+// Is the paired LoRa remote with that role still checking in? Remotes send a
+// status frame about every 60-68 s (and every button press counts too).
+//   LINK_WAITING  not heard since this timer booted, but it hasn't been long enough to worry
+//   LINK_ONLINE   heard within the last LINK_STALE_AFTER_S
+//   LINK_STALE    one heartbeat has been missed
+//   LINK_OFFLINE  nothing for LINK_OFFLINE_AFTER_S (two missed in a row), or never
+//                 heard by then: switched off, out of range, or dead battery
+// Only meaningful for a role that is LoRa-paired. The /status JSON reports it
+// as judgeLink / redLink / blueLink (the numeric value of this enum).
+enum LinkState : uint8_t { LINK_WAITING = 0, LINK_ONLINE = 1, LINK_STALE = 2, LINK_OFFLINE = 3 };
+LinkState loraLinkState(uint8_t role);
+
 // Loads redID/blueID/judgeID + *LoraPaired flags from the "bot-timer" NVS
 // namespace. Call once from setup(), alongside loadSavedSettings().
 void loraLoadSavedRemotes();

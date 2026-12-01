@@ -46,6 +46,64 @@ int32_t loraSecondsSinceHeard(uint8_t role) {
     return (int32_t)((millis() - remoteHeardMs[role - 1]) / 1000UL);
 }
 
+// Remotes heartbeat every 60 s plus up to 7.5 s of per-device spread (STM32
+// side STATUS_INTERVAL_MS), so a healthy remote is never silent for more than
+// ~68 s. LoRa has no ack, so a single heartbeat can be lost to a collision or
+// a hand over the antenna - hence two thresholds instead of one.
+#define LINK_STALE_AFTER_S 90    // longer than any healthy gap: one heartbeat missed
+#define LINK_OFFLINE_AFTER_S 150 // two missed in a row
+
+LinkState loraLinkState(uint8_t role) {
+    if (role < 1 || role > 3) return LINK_WAITING;
+    const uint8_t i = role - 1;
+    // Never heard since boot: measure from boot, so a remote that was already
+    // paired gets one full offline window to check in before it's called gone.
+    const uint32_t ageS = remoteHeardEver[i] ? (millis() - remoteHeardMs[i]) / 1000UL : millis() / 1000UL;
+    if (ageS > LINK_OFFLINE_AFTER_S) return LINK_OFFLINE;
+    if (!remoteHeardEver[i]) return LINK_WAITING;
+    return ageS > LINK_STALE_AFTER_S ? LINK_STALE : LINK_ONLINE;
+}
+
+static bool roleLoraPaired(uint8_t role) {
+    switch (role) {
+        case ROLE_JUDGE: return judgeLoraPaired;
+        case ROLE_RED_READY: return redLoraPaired;
+        case ROLE_BLUE_READY: return blueLoraPaired;
+        default: return false;
+    }
+}
+
+// Logs link changes on the serial console (once a second at most), so a remote
+// dropping out or coming back shows up in the log without watching the web page.
+static void linkMonitor() {
+    static uint32_t nextCheckMs = 0;
+    static LinkState last[3] = {LINK_WAITING, LINK_WAITING, LINK_WAITING};
+    if ((int32_t)(millis() - nextCheckMs) < 0) return;
+    nextCheckMs = millis() + 1000;
+
+    static const char* const names[3] = {"Judge", "Red", "Blue"};
+    for (uint8_t role = 1; role <= 3; role++) {
+        const uint8_t i = role - 1;
+        if (!roleLoraPaired(role)) {
+            last[i] = LINK_WAITING;
+            continue;
+        }
+        const LinkState now = loraLinkState(role);
+        if (now == last[i]) continue;
+        last[i] = now;
+        const int32_t ago = loraSecondsSinceHeard(role);
+        switch (now) {
+            case LINK_ONLINE: Serial.printf("[LINK] %s remote online\n", names[i]); break;
+            case LINK_STALE: Serial.printf("[LINK] %s remote missed a check-in (%ld s)\n", names[i], (long)ago); break;
+            case LINK_OFFLINE:
+                if (ago < 0) Serial.printf("[LINK] %s remote OFFLINE: not heard since the timer started\n", names[i]);
+                else Serial.printf("[LINK] %s remote OFFLINE: no check-in for %ld s\n", names[i], (long)ago);
+                break;
+            default: break;
+        }
+    }
+}
+
 static bool hexDecode(const char* hex, size_t hexLen, uint8_t* out, size_t outLen) {
     if (hexLen != outLen * 2) return false;
     auto nibble = [](char c) -> int {
@@ -127,6 +185,7 @@ static void saveRole(const uint8_t deviceId[4], uint8_t role) {
 
     preferences.end();
     recomputePairedFlags();
+    markHeard(role); // the pairing press proves it is here right now
     Serial.printf("[BIND] %s paired successfully (LoRa).\n", label);
 }
 
@@ -341,6 +400,8 @@ void loraInit() {
 
 void loraPoll() {
     if (!radioPresent) return;
+
+    linkMonitor();
 
     while (radioSerial.available()) {
         char c = radioSerial.read();

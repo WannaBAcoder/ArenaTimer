@@ -390,9 +390,9 @@ const char* html = R"rawliteral(
                         if (data.pairing && data.pairingSecondsLeft !== undefined) {
                             document.getElementById('pairingCountdown').textContent = data.pairingSecondsLeft;
                         }
-                        updateStatus('redStat', data.red, data.redLora, data.redEspNow, data.redBattMv, data.redHeardAgo);
-                        updateStatus('blueStat', data.blue, data.blueLora, data.blueEspNow, data.blueBattMv, data.blueHeardAgo);
-                        updateStatus('judgeStat', data.judge, data.judgeLora, data.judgeEspNow, data.judgeBattMv, data.judgeHeardAgo);
+                        updateStatus('redStat', data.red, data.redLora, data.redEspNow, data.redBattMv, data.redHeardAgo, data.redLink);
+                        updateStatus('blueStat', data.blue, data.blueLora, data.blueEspNow, data.blueBattMv, data.blueHeardAgo, data.blueLink);
+                        updateStatus('judgeStat', data.judge, data.judgeLora, data.judgeEspNow, data.judgeBattMv, data.judgeHeardAgo, data.judgeLink);
                         if (data.loraRadioPresent !== undefined) {
                             const el = document.getElementById('loraRadioStat');
                             el.textContent = data.loraRadioPresent ? 'Detected' : 'Not detected (ESP-NOW only)';
@@ -591,7 +591,15 @@ const char* html = R"rawliteral(
                 return 100;
             }
 
-            function updateStatus(id, isPaired, viaLora, viaEspNow, battMv, heardAgo) {
+            function fmtAgo(s) {
+                if (s < 120) return `${s}s`;
+                if (s < 7200) return `${Math.round(s / 60)}m`;
+                return `${(s / 3600).toFixed(1)}h`;
+            }
+
+            // link: 0 waiting for first check-in, 1 online, 2 missed a check-in,
+            // 3 disconnected (see LinkState in loraRemotes.h).
+            function updateStatus(id, isPaired, viaLora, viaEspNow, battMv, heardAgo, link) {
                 let el = document.getElementById(id);
                 if (!isPaired) {
                     el.textContent = 'OPEN';
@@ -600,16 +608,34 @@ const char* html = R"rawliteral(
                 }
                 let via = (viaLora && viaEspNow) ? 'LoRa+ESP-NOW' : viaLora ? 'LoRa' : 'ESP-NOW';
                 let text = `PAIRED (${via})`;
+                let color = 'green';
+                let batt = '';
                 // Battery is only reported by LoRa remotes, and only once heard
                 // since this timer booted.
                 if (viaLora && battMv > 0) {
                     const pct = battPercent(battMv);
-                    text += ` ${(battMv / 1000).toFixed(2)}V ${pct}%`;
-                    // Remotes report about once a minute; flag one that has gone quiet.
-                    if (heardAgo > 300) text += ` (${Math.round(heardAgo / 60)}m ago)`;
+                    batt = `${(battMv / 1000).toFixed(2)}V ${pct}%`;
+                    text += ` ${batt}`;
+                    if (pct <= 20) color = 'orange';
+                }
+                // Remotes check in about once a minute. Only judged for a remote
+                // that talks LoRa alone: an ESP-NOW remote has no heartbeat.
+                if (viaLora && !viaEspNow) {
+                    if (link === 3) {
+                        text = `DISCONNECTED (${via}) - ` +
+                            (heardAgo < 0 ? 'not heard since timer started' : `last heard ${fmtAgo(heardAgo)} ago`) +
+                            (batt ? `, last battery ${batt}` : '');
+                        color = 'red';
+                    } else if (link === 2) {
+                        text += ` - no check-in for ${fmtAgo(heardAgo)}`;
+                        color = 'orange';
+                    } else if (link === 0) {
+                        text += ' - waiting for check-in';
+                        color = 'gray';
+                    }
                 }
                 el.textContent = text;
-                el.style.color = (viaLora && battMv > 0 && battPercent(battMv) <= 20) ? 'orange' : 'green';
+                el.style.color = color;
             }
         </script>
     </body>

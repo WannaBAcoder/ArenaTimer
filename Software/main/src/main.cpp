@@ -365,6 +365,11 @@ void initNetwork() {
       json += "\"redHeardAgo\":" + String(loraSecondsSinceHeard(ROLE_RED_READY)) + ",";
       json += "\"blueBattMv\":" + String(loraBatteryMv(ROLE_BLUE_READY)) + ",";
       json += "\"blueHeardAgo\":" + String(loraSecondsSinceHeard(ROLE_BLUE_READY)) + ",";
+      // Link health per paired LoRa remote: 0 waiting, 1 online, 2 missed a
+      // check-in, 3 offline (see LinkState in loraRemotes.h).
+      json += "\"judgeLink\":" + String((int)loraLinkState(ROLE_JUDGE)) + ",";
+      json += "\"redLink\":" + String((int)loraLinkState(ROLE_RED_READY)) + ",";
+      json += "\"blueLink\":" + String((int)loraLinkState(ROLE_BLUE_READY)) + ",";
 
       char hexColor[7];
       snprintf(hexColor, sizeof(hexColor), "%02X%02X%02X", digitColor.r, digitColor.g, digitColor.b);

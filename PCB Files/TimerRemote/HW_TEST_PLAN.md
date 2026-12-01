@@ -19,7 +19,7 @@ first power-up, a second board or the timer for RX.
       pad 2 (GND) - meter continuity from the red lead through the connector to pad 1.
       The board has no reverse protection.
 - [ ] Role jumpers RA1 / RB1 fitted as intended for this board (see roleConfig.h:
-      RA1 fitted = Judge, RB1 fitted = Blue; open = ready remote / Red).
+      RA1 open = Judge, RA1 fitted = ready remote; on a ready remote RB1 fitted = Blue, open = Red).
 
 ## 1. Power path with no firmware
 
@@ -60,9 +60,9 @@ Power on with the button, release it. Expected debug log, roughly:
 
 Fit each combination in turn and check the `role=` value in the boot line:
 
-- [ ] RA1 fitted: role=1 (Judge), all five buttons active.
-- [ ] RA1 open, RB1 open: role=2 (Red ready), only the one button active.
-- [ ] RA1 open, RB1 fitted: role=3 (Blue ready).
+- [ ] RA1 open (RB1 either way): role=1 (Judge), all five buttons active.
+- [ ] RA1 fitted, RB1 open: role=2 (Red ready), only the one button active.
+- [ ] RA1 fitted, RB1 fitted: role=3 (Blue ready).
 - [ ] PB7 / PB8 left as analog after sampling (no pull-up current: ~0 V drop across a 1M test resistor to GND).
 
 ## 5. Battery measurement and thresholds
@@ -99,6 +99,10 @@ Run each against the timer (paired) and watch the debug log (`[radio] TX <hex> -
 - [ ] Hold the button: nothing for 1 s, then 3 blinks 1 s apart, then solid LED. Release: board off.
 - [ ] Release during the countdown (before the 3rd blink): cancelled, nothing sent, board stays on.
 - [ ] After power-off the board is fully off: VSYS and 3.3 V at 0 V.
+- [ ] Timer link health: with the remote paired and on, the timer page shows it green. Power the remote off:
+      after ~90 s it turns orange ("no check-in"), after ~150 s red ("DISCONNECTED - last heard ..."), and the
+      timer's serial log prints `[LINK] ... missed a check-in` then `[LINK] ... OFFLINE`. Power it back on: it
+      goes green again on its boot frame (`[LINK] ... online`).
 - [ ] Idle timeout: build with `-D IDLE_POWEROFF_MS=30000UL` - the board blinks twice and powers off
       30 s after the last press; a press inside that window restarts the timer. Normal build is 2 h.
 - [ ] Watchdog: build with `-D WDT_SELFTEST` - ~20 s after boot it hangs, resets about 8 s later and

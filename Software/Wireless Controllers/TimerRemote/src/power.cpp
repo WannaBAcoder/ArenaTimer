@@ -45,6 +45,16 @@ bool powerButtonDown() {
 uint16_t batteryReadMv() {
     analogReadResolution(12);
 
+    // Throw away the first few conversions of each channel. Right after ADC
+    // start-up (and after switching onto the internal VREFINT channel) they can
+    // be off, and a single bad sample drags a 16-sample average down several
+    // percent - seen as a very low first battery reading after power-on that
+    // had corrected itself by the next measurement.
+    for (int i = 0; i < 4; i++) {
+        analogRead(PIN_BATT_SENSE);
+        analogRead(AVREF);
+    }
+
     // Average a handful of samples; the sense node has a 100nF cap on a 500k
     // source, so it is already smooth and this just trims ADC noise.
     const int N = 16;

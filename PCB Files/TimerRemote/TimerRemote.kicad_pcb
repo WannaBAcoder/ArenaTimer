@@ -697,7 +697,7 @@
 			(uuid "9d3a4366-10ce-47c3-a21b-75d7729ab469")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step"
+		(model "${KIPRJMOD}/libraries/3D Models/BQ24075RGTR_VQFN-16.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4029,9 +4029,9 @@
 			(uuid "ceeb882d-af4a-4fde-b027-006243b8a26f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal.step"
+		(model "${KIPRJMOD}/libraries/3D Models/XY_S2B-PH-SM4-TB.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 1 -2.7 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -5578,7 +5578,7 @@
 			(uuid "6bf9c93d-df41-45ca-a714-0a67e49ab20d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_NO_CK_PTS125Sx43SMTR.step"
+		(model "${KIPRJMOD}/libraries/3D Models/KH-12X12X12H-SMT-D.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7675,7 +7675,7 @@
 			(uuid "e2d7ad63-67dd-4a91-a45c-5b15aee0f34d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Harwin.3dshapes/Harwin_M20-89006xx_1x06_P2.54mm_Horizontal.step"
+		(model "${KIPRJMOD}/libraries/3D Models/KH-2.54PH-1X6P-L13.5-WT.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7683,7 +7683,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 270)
 			)
 		)
 	)
@@ -9193,7 +9193,7 @@
 			(uuid "ce9384b9-3ccc-4176-b109-8418a8d3e7b1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_NO_CK_PTS125Sx43SMTR.step"
+		(model "${KIPRJMOD}/libraries/3D Models/KH-12X12X12H-SMT-D.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10965,7 +10965,7 @@
 			(uuid "7763e6bd-a51c-4d04-9ad0-56fae60cdc7c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/libraries/3D Models/XKB_TS-1187A-B-A-B.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12337,7 +12337,7 @@
 			(uuid "be967d1c-8688-4c2b-a45e-2c026bd3f1db")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_NO_CK_PTS125Sx43SMTR.step"
+		(model "${KIPRJMOD}/libraries/3D Models/KH-12X12X12H-SMT-D.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13392,6 +13392,17 @@
 			(uuid "bee87acf-cff7-4969-9c30-088cf7d880d0")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libraries/3D Models/RA-08H--3DModel.STEP"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "Diode_SMD:D_SOD-123"
 		(layer "F.Cu")
@@ -14544,7 +14555,7 @@
 			(uuid "4ff42470-c2e7-43b8-99b5-a98bc2b0e205")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_NO_CK_PTS125Sx43SMTR.step"
+		(model "${KIPRJMOD}/libraries/3D Models/KH-12X12X12H-SMT-D.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14939,7 +14950,7 @@
 			(uuid "913dfee4-cba5-440a-8913-2b11ac982cfa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_NO_CK_PTS125Sx43SMTR.step"
+		(model "${KIPRJMOD}/libraries/3D Models/KH-12X12X12H-SMT-D.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15519,7 +15530,7 @@
 			(uuid "220082ce-c17f-40a4-a02f-810716232151")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_NO_CK_PTS125Sx43SMTR.step"
+		(model "${KIPRJMOD}/libraries/3D Models/KH-12X12X12H-SMT-D.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -28616,6 +28627,46 @@
 		(uuid "feac9c07-830e-4751-8126-e8d212f3bbbd")
 	)
 	(segment
+		(start 147.035 73.805)
+		(end 147.05 73.82)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(U2-PA4)")
+		(uuid "2b01d9df-dd0d-4b09-be6c-2020f67be0df")
+	)
+	(segment
+		(start 147.05 73.82)
+		(end 148.38 73.82)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(U2-PA4)")
+		(uuid "3f29d5b1-e1e9-442d-b492-dc312eff9607")
+	)
+	(segment
+		(start 148.4 73.8)
+		(end 149.74 73.8)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(U2-PA4)")
+		(uuid "56f200eb-2091-4a65-a085-a45f3facf85b")
+	)
+	(segment
+		(start 145.145 73.805)
+		(end 147.035 73.805)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(U2-PA4)")
+		(uuid "8cda84f5-2eaf-4f17-97ab-cc0c1fd5837c")
+	)
+	(segment
+		(start 148.38 73.82)
+		(end 148.4 73.8)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "Net-(U2-PA4)")
+		(uuid "9e1a359c-1096-4d27-8904-6461d9b195b7")
+	)
+	(segment
 		(start 175.8 73)
 		(end 177.6 74.8)
 		(width 0.2032)
@@ -29757,46 +29808,6 @@
 		(layer "F.Cu")
 		(net "Net-(D10-K)")
 		(uuid "d4e32a57-1af7-4f9b-b0b7-f6f7f3a52428")
-	)
-	(segment
-		(start 147.035 73.805)
-		(end 147.05 73.82)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U2-PA4)")
-		(uuid "2b01d9df-dd0d-4b09-be6c-2020f67be0df")
-	)
-	(segment
-		(start 147.05 73.82)
-		(end 148.38 73.82)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U2-PA4)")
-		(uuid "3f29d5b1-e1e9-442d-b492-dc312eff9607")
-	)
-	(segment
-		(start 148.4 73.8)
-		(end 149.74 73.8)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U2-PA4)")
-		(uuid "56f200eb-2091-4a65-a085-a45f3facf85b")
-	)
-	(segment
-		(start 145.145 73.805)
-		(end 147.035 73.805)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U2-PA4)")
-		(uuid "8cda84f5-2eaf-4f17-97ab-cc0c1fd5837c")
-	)
-	(segment
-		(start 148.38 73.82)
-		(end 148.4 73.8)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U2-PA4)")
-		(uuid "9e1a359c-1096-4d27-8904-6461d9b195b7")
 	)
 	(zone
 		(net "VSYS")

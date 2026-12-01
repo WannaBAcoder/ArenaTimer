@@ -33,4 +33,9 @@
   (pad "16" smd rect (at 8 -2.54) (size 2.4 0.9) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp ce9dd02f-08fa-4694-9b09-9d8e289250e7))
   (pad "17" smd rect (at 8 -3.81) (size 2.4 0.9) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp a6fb0ed7-7c81-4cd8-ba1a-53950b532669))
   (pad "18" smd rect (at 8 -5.08) (size 2.4 0.9) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 780d832c-2e45-4cc9-a6ef-d6b12c630467))
+  (model "${KIPRJMOD}/libraries/3D Models/RA-08H--3DModel.STEP"
+    (at (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz -90 0 0))
+  )
 )

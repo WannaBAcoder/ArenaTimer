@@ -1,4 +1,6 @@
 #include <Arduino.h>
+#include <stdarg.h>
+#include <stdio.h>
 #include <string.h>
 #include "config.h"
 #include "packet.h"
@@ -64,6 +66,65 @@ static uint32_t lastActivityMs = 0;
 static uint32_t nextBattCheckMs = 0;
 static bool lowBattery = false;
 static uint8_t shutdownReadings = 0;
+static bool ra1Fitted = false; // raw jumper states, kept for the boot telemetry line
+static bool rb1Fitted = false;
+static uint32_t triggerMs = 0; // when the current press (or release, for the power button) was first seen
+static uint32_t txCount = 0;
+
+// ---- telemetry ---------------------------------------------------------------
+// Timestamped event log on the J2 debug UART (115200, TX only): every button
+// down/up with its hold time, the power-off countdown, every transmission with
+// its press-to-radio latency, battery checks and the reason for every
+// power-off. Build with -D TELEMETRY=0 to compile all of it out.
+#ifndef TELEMETRY
+#define TELEMETRY 1
+#endif
+
+#if TELEMETRY
+static void tlog(const char* fmt, ...) __attribute__((format(printf, 1, 2)));
+static void tlog(const char* fmt, ...) {
+    char buf[128];
+    int n = snprintf(buf, sizeof(buf), "[%7lu] ", (unsigned long)millis());
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(buf + n, sizeof(buf) - n, fmt, ap);
+    va_end(ap);
+    debugPort().println(buf);
+}
+#else
+#define tlog(...) ((void)0)
+#endif
+
+static const char* btnName(uint8_t id) __attribute__((unused));
+static const char* btnName(uint8_t id) {
+    switch (id) {
+    case BTN_START: return "START";
+    case BTN_PAUSE: return "PAUSE";
+    case BTN_RESET: return "RESET";
+    case BTN_TIME_SEL: return "TIME_SEL";
+    case BTN_BUZZER: return "BUZZER";
+    case 0: return "READY"; // ready remote's single button (buttonId is unused)
+    default: return "?";
+    }
+}
+
+static const char* roleName(uint8_t role) __attribute__((unused));
+static const char* roleName(uint8_t role) {
+    switch (role) {
+    case ROLE_JUDGE: return "JUDGE";
+    case ROLE_RED_READY: return "RED_READY";
+    case ROLE_BLUE_READY: return "BLUE_READY";
+    default: return "?";
+    }
+}
+
+// powerOff() with the reason on the log. Waits for the UART to drain first:
+// with no button held the board loses power the instant the latch lets go.
+[[noreturn]] static void powerOffBecause(const char* why) {
+    tlog("[pwr] powering off: %s", why);
+    debugPort().flush();
+    powerOff();
+}
 
 // STM32duino calls this before setup(). The power button only keeps the
 // board alive while it is physically held, so latching must come first.
@@ -78,8 +139,8 @@ static void readRoleJumpers() {
     pinMode(PIN_ROLE_JUDGE, INPUT_PULLUP);
     pinMode(PIN_ROLE_COLOR, INPUT_PULLUP);
     waitMs(2);
-    bool ra1Fitted = (digitalRead(PIN_ROLE_JUDGE) == LOW);
-    bool rb1Fitted = (digitalRead(PIN_ROLE_COLOR) == LOW);
+    ra1Fitted = (digitalRead(PIN_ROLE_JUDGE) == LOW);
+    rb1Fitted = (digitalRead(PIN_ROLE_COLOR) == LOW);
     pinMode(PIN_ROLE_JUDGE, INPUT_ANALOG);
     pinMode(PIN_ROLE_COLOR, INPUT_ANALOG);
 
@@ -89,7 +150,8 @@ static void readRoleJumpers() {
 }
 
 // ---- transmit ----------------------------------------------------------------
-static void transmit(const uint8_t* data, size_t len, bool flashLed) {
+static void transmit(const uint8_t* data, size_t len, bool flashLed, const char* what) {
+    uint32_t queuedMs = millis();
     while (millis() - lastTxMs < MIN_TX_GAP_MS) {
         waitMs(1);
     }
@@ -97,6 +159,15 @@ static void transmit(const uint8_t* data, size_t len, bool flashLed) {
     if (flashLed) ledOn();
     bool accepted = radioSendPacket(data, len);
     lastTxMs = millis();
+    txCount++;
+    if (flashLed) {
+        tlog("[tx] #%lu %s %s: %lu ms from trigger (waited %lu, radio %lu)", (unsigned long)txCount, what,
+             accepted ? "ok" : "NO ACK", (unsigned long)(lastTxMs - triggerMs), (unsigned long)(start - queuedMs),
+             (unsigned long)(lastTxMs - start));
+    } else {
+        tlog("[tx] #%lu %s %s (radio %lu ms)", (unsigned long)txCount, what, accepted ? "ok" : "NO ACK",
+             (unsigned long)(lastTxMs - start));
+    }
     if (flashLed) {
         // The flash starts as the command is handed to the radio, so it adds
         // no latency to the message itself.
@@ -114,7 +185,7 @@ static void sendButton(uint8_t buttonId) {
     memcpy(pkt.deviceId, deviceId, sizeof(deviceId));
     pkt.role = myRole;
     pkt.buttonId = buttonId;
-    transmit(reinterpret_cast<uint8_t*>(&pkt), sizeof(pkt), true);
+    transmit(reinterpret_cast<uint8_t*>(&pkt), sizeof(pkt), true, btnName(buttonId));
 }
 
 static void sendStatus(uint16_t batteryMv) {
@@ -123,7 +194,8 @@ static void sendStatus(uint16_t batteryMv) {
     pkt.role = myRole;
     pkt.buttonId = BTN_STATUS;
     pkt.battery = batteryMvToCode(batteryMv);
-    transmit(reinterpret_cast<uint8_t*>(&pkt), sizeof(pkt), false);
+    tlog("[status] sending battery frame: %u mV (code %u)", batteryMv, pkt.battery);
+    transmit(reinterpret_cast<uint8_t*>(&pkt), sizeof(pkt), false, "STATUS");
 }
 
 // ---- power-off gesture -------------------------------------------------------
@@ -141,21 +213,28 @@ static bool holdFor(uint32_t ms) {
 // blinks, then waits for release. Returns only if the hold was abandoned
 // early (no command is sent in that case).
 static void powerOffGesture() {
+    tlog("[pwr] held %d ms: power-off countdown started (release early to cancel)", POWEROFF_ARM_MS);
     for (uint8_t n = 1; n <= POWEROFF_BLINKS; n++) {
         ledOn();
+        tlog("[pwr] countdown blink %d/%d", n, POWEROFF_BLINKS);
         if (!holdFor(200)) {
-            if (n == POWEROFF_BLINKS) powerOff(); // released during the last blink: committed
+            if (n == POWEROFF_BLINKS) powerOffBecause("released on the last blink"); // committed
             ledOff();
+            tlog("[pwr] cancelled at blink %d, nothing sent", n);
             return;
         }
         if (n < POWEROFF_BLINKS) {
             ledOff();
-            if (!holdFor(800)) return;
+            if (!holdFor(800)) {
+                tlog("[pwr] cancelled after blink %d, nothing sent", n);
+                return;
+            }
         }
     }
     // LED stays solid: release now to power off.
+    tlog("[pwr] READY TO RELEASE: LED solid, let go of the button to power off");
     while (powerButtonDown()) waitMs(5);
-    powerOff();
+    powerOffBecause("button released after hold");
 }
 
 // ---- buttons -----------------------------------------------------------------
@@ -165,9 +244,14 @@ static void powerOffGesture() {
 // tap-out at the timer. Cost: the command goes out when the finger lifts
 // (typically 50-150ms after the press) instead of the instant it lands.
 static void handlePowerButton(uint8_t buttonId) {
+    const char* name = btnName(buttonId);
     waitMs(DEBOUNCE_MS);
-    if (!powerButtonDown()) return; // noise
+    if (!powerButtonDown()) { // noise
+        tlog("[btn] %s glitch (<%d ms), ignored", name, DEBOUNCE_MS);
+        return;
+    }
     lastActivityMs = millis();
+    tlog("[btn] %s DOWN (power button: sends on release if held < %d ms)", name, POWEROFF_ARM_MS);
 
     uint32_t start = millis();
     while (powerButtonDown()) {
@@ -175,42 +259,58 @@ static void handlePowerButton(uint8_t buttonId) {
             powerOffGesture();
             while (powerButtonDown()) waitMs(5);
             waitMs(DEBOUNCE_MS);
+            tlog("[btn] %s released after a long hold, nothing sent", name);
             return;
         }
         waitMs(2);
     }
+    uint32_t held = millis() - start;
     waitMs(DEBOUNCE_MS);
+    triggerMs = millis(); // this command goes out on release, so latency counts from here
+    tlog("[btn] %s UP after %lu ms: sending", name, (unsigned long)held);
     sendButton(buttonId);
 }
 
 // Everything else is immediate: debounce, send once, wait for release.
 // BUZZER repeats while held (see BUZZER_REPEAT_MS).
 static void handleButton(uint32_t pin, uint8_t buttonId) {
+    const char* name = btnName(buttonId);
+    uint32_t pressMs = millis();
+    triggerMs = pressMs;
     waitMs(DEBOUNCE_MS);
-    if (digitalRead(pin) != LOW) return; // noise
+    if (digitalRead(pin) != LOW) { // noise
+        tlog("[btn] %s glitch (<%d ms), ignored", name, DEBOUNCE_MS);
+        return;
+    }
     lastActivityMs = millis();
+    tlog("[btn] %s DOWN", name);
 
     sendButton(buttonId);
 
+    uint16_t repeats = 0;
     if (buttonId == BTN_BUZZER) {
         uint32_t lastSend = millis();
         while (digitalRead(pin) == LOW) {
             if (millis() - lastSend >= BUZZER_REPEAT_MS) {
                 lastSend = millis();
+                triggerMs = lastSend;
+                repeats++;
                 sendButton(buttonId);
             }
             waitMs(5);
         }
+        tlog("[btn] %s UP after %lu ms (%d repeats)", name, (unsigned long)(millis() - pressMs), repeats);
     } else {
         while (digitalRead(pin) == LOW) waitMs(5);
+        tlog("[btn] %s UP after %lu ms", name, (unsigned long)(millis() - pressMs));
     }
     waitMs(DEBOUNCE_MS);
 }
 
 // ---- battery / status ---------------------------------------------------------
-static void powerOffLowBattery() {
+static void powerOffLowBattery(const char* why) {
     ledBlink(3, 400, 300);
-    powerOff();
+    powerOffBecause(why);
 }
 
 // Measures the battery every BATT_CHECK_MS: sets the low-battery flag (LED
@@ -225,13 +325,19 @@ static void batteryMonitor() {
 
     uint16_t mv = batteryReadMv();
 
+    bool wasLow = lowBattery;
     if (!lowBattery && mv < BATT_LOW_WARN_MV) lowBattery = true;
     else if (lowBattery && mv > BATT_LOW_CLEAR_MV) lowBattery = false;
+    tlog("[batt] %u mV%s | idle %lu s | tx so far %lu", mv, lowBattery ? " LOW" : "",
+         (unsigned long)((millis() - lastActivityMs) / 1000UL), (unsigned long)txCount);
+    if (lowBattery != wasLow) tlog("[batt] low-battery LED warning %s", lowBattery ? "ON" : "OFF");
 
     if (mv < BATT_SHUTDOWN_MV) {
-        if (++shutdownReadings >= BATT_SHUTDOWN_READINGS) {
+        shutdownReadings++;
+        tlog("[batt] below %d mV: reading %d of %d", BATT_SHUTDOWN_MV, shutdownReadings, BATT_SHUTDOWN_READINGS);
+        if (shutdownReadings >= BATT_SHUTDOWN_READINGS) {
             sendStatus(mv); // last report so the timer shows why it went quiet
-            powerOffLowBattery();
+            powerOffLowBattery("battery below shutdown threshold");
         }
     } else {
         shutdownReadings = 0;
@@ -256,7 +362,7 @@ static void lowBatteryLed() {
 static void statusTick() {
     if (millis() - lastActivityMs >= IDLE_POWEROFF_MS) {
         ledBlink(2, 300, 300);
-        powerOff();
+        powerOffBecause("idle timeout");
     }
 
     if ((int32_t)(millis() - nextStatusMs) < 0) return;
@@ -285,7 +391,7 @@ void setup() {
     if (!radioInit()) {
         ledOff();
         ledBlink(6, 100, 100);
-        powerOff();
+        powerOffBecause("radio failed to start");
     }
 
     uint16_t mv = batteryReadMv();
@@ -294,9 +400,29 @@ void setup() {
     debugPort().print(" battery=");
     debugPort().print(mv);
     debugPort().println("mV");
+    tlog("[boot] fw %s %s | %s | id %02X%02X%02X%02X", __DATE__, __TIME__, roleName(myRole), deviceId[0],
+         deviceId[1], deviceId[2], deviceId[3]);
+    tlog("[boot] jumpers: RA1 %s, RB1 %s | idle power-off %lu s", ra1Fitted ? "fitted" : "open",
+         rb1Fitted ? "fitted" : "open", (unsigned long)(IDLE_POWEROFF_MS / 1000UL));
+    if (isJudge) {
+        tlog("[boot] inputs (1 = released): START %d PAUSE %d TIME_SEL %d BUZZER %d RESET %d", digitalRead(PIN_START),
+             digitalRead(PIN_PAUSE), digitalRead(PIN_TSEL), digitalRead(PIN_BUZZ), digitalRead(PIN_RESET));
+    } else {
+        tlog("[boot] inputs (1 = released): READY %d", digitalRead(PIN_RESET));
+    }
     if (mv < BATT_MIN_BOOT_MV) {
-        ledOff();
-        powerOffLowBattery();
+        // Don't refuse to start on one reading: a bad first measurement would
+        // lock out a healthy board. Re-measure a few times, 100 ms apart, and
+        // only give up if it stays low.
+        for (int i = 1; i <= 3 && mv < BATT_MIN_BOOT_MV; i++) {
+            waitMs(100);
+            mv = batteryReadMv();
+            tlog("[boot] battery re-check %d: %u mV", i, mv);
+        }
+        if (mv < BATT_MIN_BOOT_MV) {
+            ledOff();
+            powerOffLowBattery("battery too low to boot");
+        }
     }
 
     // The press that powered the board on may still be down; its release is
@@ -308,6 +434,13 @@ void setup() {
     waitMs(150);
     ledBlink(1, 150, 0);
 
+    // Fresh reading for the first report instead of reusing the boot one, which
+    // was taken right as the radio came up. Logged if the two disagree.
+    const uint16_t bootMv = mv;
+    mv = batteryReadMv();
+    if ((mv > bootMv ? mv - bootMv : bootMv - mv) > 100) {
+        tlog("[boot] battery reading moved %u -> %u mV since the boot check", bootMv, mv);
+    }
     sendStatus(mv);
     nextStatusMs = millis() + STATUS_INTERVAL_MS + (deviceId[3] & 0x0F) * 500UL;
     lastActivityMs = millis();
@@ -317,6 +450,8 @@ void setup() {
     // Started only now: radio flashing above can legitimately take longer
     // than the timeout.
     wdtStart();
+    tlog("[boot] ready: heartbeat every %lu s, battery check every %lu s", (unsigned long)(STATUS_INTERVAL_MS / 1000UL),
+         (unsigned long)(BATT_CHECK_MS / 1000UL));
 }
 
 void loop() {
