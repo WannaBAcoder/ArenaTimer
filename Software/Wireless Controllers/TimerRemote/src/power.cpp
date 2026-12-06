@@ -42,6 +42,10 @@ bool powerButtonDown() {
     return digitalRead(PIN_RESET) == LOW;
 }
 
+uint16_t batteryDbgSens = 0;
+uint16_t batteryDbgVref = 0;
+uint16_t batteryDbgVddaMv = 0;
+
 uint16_t batteryReadMv() {
     analogReadResolution(12);
 
@@ -65,10 +69,14 @@ uint16_t batteryReadMv() {
     }
     uint32_t sens = sensSum / N;
     uint32_t vref = vrefSum / N;
+    batteryDbgSens = (uint16_t)sens;
+    batteryDbgVref = (uint16_t)vref;
+    batteryDbgVddaMv = 0;
     if (vref == 0) return 0;
 
     // Actual VDDA from the factory VREFINT calibration.
     uint32_t vddaMv = __LL_ADC_CALC_VREFANALOG_VOLTAGE(vref, LL_ADC_RESOLUTION_12B);
+    batteryDbgVddaMv = (uint16_t)vddaMv;
     uint32_t pinMv = (sens * vddaMv) / 4095;
     return (uint16_t)(pinMv * BATT_DIVIDER_RATIO);
 }

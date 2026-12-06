@@ -330,7 +330,8 @@ static void batteryMonitor() {
     bool wasLow = lowBattery;
     if (!lowBattery && mv < BATT_LOW_WARN_MV) lowBattery = true;
     else if (lowBattery && mv > BATT_LOW_CLEAR_MV) lowBattery = false;
-    tlog("[batt] %u mV%s | idle %lu s | tx %lu | wakes rtc %lu btn %lu", mv, lowBattery ? " LOW" : "",
+    tlog("[batt] %u mV%s | adc %u vref %u vdda %u | idle %lu s | tx %lu | wakes rtc %lu btn %lu", mv,
+         lowBattery ? " LOW" : "", batteryDbgSens, batteryDbgVref, batteryDbgVddaMv,
          (unsigned long)((millis() - lastActivityMs) / 1000UL), (unsigned long)txCount, (unsigned long)wakesRtc,
          (unsigned long)wakesButton);
     if (lowBattery != wasLow) tlog("[batt] low-battery LED warning %s", lowBattery ? "ON" : "OFF");
@@ -390,6 +391,16 @@ void setup() {
         powerOffBecause("radio failed to start");
     }
 
+    // The radio is up, so the fast boot clock (the radio flasher needs it) is no
+    // longer needed: from here the CPU only ever polls, so drop the clock. This
+    // comes BEFORE the first battery reading on purpose: at 64 MHz the ADC's
+    // sample window is only ~10 us, too short for the 500k battery divider to
+    // charge the sampling capacitor without C9's help (readings came out ~9%
+    // low on boards without a working C9). At 8 MHz the window is ~80 us.
+    lowPowerSetClock(); // also re-opens the UARTs
+    tlog("[boot] clock %lu MHz, idle mode %s, wake every %lu ms", (unsigned long)(lowPowerClockHz() / 1000000UL),
+         lowPowerModeName(), (unsigned long)LOWPOWER_WAKE_MS);
+
     uint16_t mv = batteryReadMv();
     debugPort().print(wdtCausedReset() ? "[boot] (after watchdog reset) role=" : "[boot] role=");
     debugPort().print(myRole);
@@ -398,6 +409,7 @@ void setup() {
     debugPort().println("mV");
     tlog("[boot] fw %s %s | %s | id %02X%02X%02X%02X", __DATE__, __TIME__, roleName(myRole), deviceId[0],
          deviceId[1], deviceId[2], deviceId[3]);
+    tlog("[boot] battery raw: adc %u vref %u vdda %u mV", batteryDbgSens, batteryDbgVref, batteryDbgVddaMv);
     tlog("[boot] jumpers: RA1 %s, RB1 %s | idle power-off %lu s", ra1Fitted ? "fitted" : "open",
          rb1Fitted ? "fitted" : "open", (unsigned long)(IDLE_POWEROFF_MS / 1000UL));
     if (isJudge) {
@@ -425,12 +437,6 @@ void setup() {
     // not a command and must not start the power-off timer.
     while (powerButtonDown()) waitMs(5);
     waitMs(DEBOUNCE_MS);
-
-    // Boot is done at the fast default clock (the radio flasher needs it); from
-    // here on the CPU only ever polls, so drop the clock. Re-opens the UARTs.
-    lowPowerSetClock();
-    tlog("[boot] clock %lu MHz, idle mode %s, wake every %lu ms", (unsigned long)(lowPowerClockHz() / 1000000UL),
-         lowPowerModeName(), (unsigned long)LOWPOWER_WAKE_MS);
 
     ledOff();
     waitMs(150);

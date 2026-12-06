@@ -35,6 +35,14 @@ void ledBlink(uint8_t count, uint16_t onMs, uint16_t offMs);
 // accurate even when the 3.3V rail sags with the battery).
 uint16_t batteryReadMv();
 
+// The raw numbers behind the most recent batteryReadMv(), for chasing a wrong
+// reading: ADC counts (12-bit) on the divider pin and on VREFINT, and the supply
+// voltage worked out from VREFINT. On a healthy board with ~4 V on VSYS and a
+// 3.3 V rail the pin reads ~2500 counts and VREFINT ~1500 (VDDA ~3300 mV).
+extern uint16_t batteryDbgSens;
+extern uint16_t batteryDbgVref;
+extern uint16_t batteryDbgVddaMv;
+
 // True while the power/RESET/ready button is held down.
 bool powerButtonDown();
 
