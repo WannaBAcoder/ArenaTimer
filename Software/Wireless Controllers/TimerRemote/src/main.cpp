@@ -128,9 +128,36 @@ static const char* roleName(uint8_t role) {
     powerOff();
 }
 
+// True when the MCU came up by itself rather than from a button press (see
+// initVariant). No latch is set in that case; setup() just parks.
+static bool unpoweredBoot = false;
+
 // STM32duino calls this before setup(). The power button only keeps the
 // board alive while it is physically held, so latching must come first.
+//
+// One exception: unplugging USB. VBUS decays slowly (R16/C7), the charger
+// releases the 3.3 V regulator at ~4 V, but Q4 keeps SYSOFF low until VBUS is
+// under ~1.5 V, so for about a second the MCU has power with SYSOFF held low.
+// Latching then would keep a remote that is meant to stay off switched on. A
+// real power-on always has the power button down (or the J2 pin 6 jumper, which
+// is the same net), so on a power-on reset with the button up: do not latch,
+// and the board dies when Q4 lets go. Any other reset (watchdog, ST-Link,
+// NRST) is left alone, and the first sample low ends the check at once so a
+// button power-on latches within ~100 us.
 void initVariant() {
+    const bool powerOnReset = (RCC->CSR & RCC_CSR_PWRRSTF) != 0; // POR/BOR only, read before anything clears it
+    if (powerOnReset) {
+        pinMode(PIN_RESET, INPUT_PULLUP);
+        bool buttonDown = false;
+        for (int i = 0; i < 30 && !buttonDown; i++) { // up to ~3 ms: rides out contact bounce at the press
+            delayMicroseconds(100);
+            buttonDown = (digitalRead(PIN_RESET) == LOW);
+        }
+        if (!buttonDown) {
+            unpoweredBoot = true;
+            return;
+        }
+    }
     powerLatchOn();
 }
 
@@ -372,6 +399,15 @@ static void statusTick() {
 
 // ---- setup / loop --------------------------------------------------------------
 void setup() {
+    if (unpoweredBoot) {
+        // Powered up with no button press and no latch (USB just unplugged, see
+        // initVariant). Do nothing - no radio init, nothing that could be cut
+        // off half-way - and wait for the rail to disappear.
+        for (;;) {
+            __WFI();
+        }
+    }
+
     getDeviceId(deviceId);
     readRoleJumpers();
 
@@ -394,8 +430,8 @@ void setup() {
     // The radio is up, so the fast boot clock (the radio flasher needs it) is no
     // longer needed: from here the CPU only ever polls, so drop the clock. This
     // comes BEFORE the first battery reading on purpose: at 64 MHz the ADC's
-    // sample window is only ~10 us, too short for the 500k battery divider to
-    // charge the sampling capacitor without C9's help (readings came out ~9%
+    // sample window is only ~10 us, too short for a 500k (1M/1M) battery divider
+    // to charge the sampling capacitor without C9's help (readings came out ~9%
     // low on boards without a working C9). At 8 MHz the window is ~80 us.
     lowPowerSetClock(); // also re-opens the UARTs
     tlog("[boot] clock %lu MHz, idle mode %s, wake every %lu ms", (unsigned long)(lowPowerClockHz() / 1000000UL),

@@ -59,8 +59,9 @@ uint16_t batteryReadMv() {
         analogRead(AVREF);
     }
 
-    // Average a handful of samples; the sense node has a 100nF cap on a 500k
-    // source, so it is already smooth and this just trims ADC noise.
+    // Average a handful of samples; the sense node has a 100nF cap on a 50k-500k
+    // source (100k/100k or 1M/1M divider, see config.h), so it is already smooth
+    // and this just trims ADC noise.
     const int N = 16;
     uint32_t sensSum = 0, vrefSum = 0;
     for (int i = 0; i < N; i++) {

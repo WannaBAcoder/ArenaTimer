@@ -25,9 +25,15 @@
 // pin (INPUT) = off.
 #define PIN_STATUS_LED PA8
 
-// Battery sense: VSYS through R21/R22 (1M/1M, so the pin sees VSYS / 2) with
-// C9 (100nF) on the node. VSYS tracks VBAT within ~tens of mV while running
+// Battery sense: VSYS through R21/R22 (equal values, so the pin sees VSYS / 2)
+// with C9 (100nF) on the node. VSYS tracks VBAT within ~tens of mV while running
 // from battery.
+//
+// R21/R22 were 1M/1M on the first batch. That node is 500k, so a leakage path of
+// a few MOhm (flux, a leaky or reworked C9) pulled readings 5-10% low and made
+// them creep up over tens of seconds after power-on. 100k/100k (50k node) cured
+// it on the affected boards at the cost of ~20 uA while the remote is on;
+// BATT_DIVIDER_RATIO is 2 either way. Use 100k/100k on new builds.
 #define PIN_BATT_SENSE PA4
 #define BATT_DIVIDER_RATIO 2
 
