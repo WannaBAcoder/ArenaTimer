@@ -36,6 +36,13 @@
 // begins; shorter presses are ordinary button presses.
 #define POWEROFF_ARM_MS 1000
 #define POWEROFF_BLINKS 3
+// How long the power button must be held to turn the remote on. The blue LED
+// lights once it has registered. POWERON_BOUNCE_MS is the longest gap in the
+// press that is still treated as contact bounce.
+#ifndef POWERON_HOLD_MS
+#define POWERON_HOLD_MS 700
+#endif
+#define POWERON_BOUNCE_MS 20
 #define STATUS_INTERVAL_MS 60000UL
 // Minimum spacing between two consecutive transmissions: lets one packet
 // leave the antenna before the next AT command arrives.
@@ -128,35 +135,47 @@ static const char* roleName(uint8_t role) {
     powerOff();
 }
 
-// True when the MCU came up by itself rather than from a button press (see
-// initVariant). No latch is set in that case; setup() just parks.
-static bool unpoweredBoot = false;
+// True when the board powered up but must not stay on: the button was let go
+// too soon, or nothing pressed it at all (see initVariant). No latch is set;
+// setup() just parks until the rail disappears.
+static bool refusedPowerOn = false;
 
-// STM32duino calls this before setup(). The power button only keeps the
-// board alive while it is physically held, so latching must come first.
+// True once the power button has stayed down for POWERON_HOLD_MS. False as soon
+// as it has been up for POWERON_BOUNCE_MS in a row (short gaps are contact
+// bounce), which also covers "never pressed".
+static bool buttonHeldToPowerOn() {
+    pinMode(PIN_RESET, INPUT_PULLUP);
+    delayMicroseconds(100); // let the pull-up settle before the first sample
+    const uint32_t start = millis();
+    uint32_t lastDownMs = start;
+    while (millis() - start < POWERON_HOLD_MS) {
+        if (digitalRead(PIN_RESET) == LOW) {
+            lastDownMs = millis();
+        } else if (millis() - lastDownMs >= POWERON_BOUNCE_MS) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// STM32duino calls this before setup(). The power button only keeps the board
+// alive while it is physically held; setting the latch is what keeps it on
+// afterwards. On a power-on reset the latch is set only if the button is held
+// for POWERON_HOLD_MS, so a knock on the button does not turn a remote on: let
+// go early and the board simply loses power.
 //
-// One exception: unplugging USB. VBUS decays slowly (R16/C7), the charger
-// releases the 3.3 V regulator at ~4 V, but Q4 keeps SYSOFF low until VBUS is
-// under ~1.5 V, so for about a second the MCU has power with SYSOFF held low.
-// Latching then would keep a remote that is meant to stay off switched on. A
-// real power-on always has the power button down (or the J2 pin 6 jumper, which
-// is the same net), so on a power-on reset with the button up: do not latch,
-// and the board dies when Q4 lets go. Any other reset (watchdog, ST-Link,
-// NRST) is left alone, and the first sample low ends the check at once so a
-// button power-on latches within ~100 us.
+// The same check covers unplugging USB. VBUS decays slowly (R16/C7), the
+// charger releases the 3.3 V regulator at ~4 V, but Q4 keeps SYSOFF low until
+// VBUS is under ~1.5 V, so for about a second the MCU has power with nobody
+// pressing anything. No latch, and the board dies when Q4 lets go.
+//
+// The J2 pin 6 jumper is the same net as the button, so it counts as a hold.
+// Any other reset (watchdog, ST-Link, NRST) latches at once.
 void initVariant() {
     const bool powerOnReset = (RCC->CSR & RCC_CSR_PWRRSTF) != 0; // POR/BOR only, read before anything clears it
-    if (powerOnReset) {
-        pinMode(PIN_RESET, INPUT_PULLUP);
-        bool buttonDown = false;
-        for (int i = 0; i < 30 && !buttonDown; i++) { // up to ~3 ms: rides out contact bounce at the press
-            delayMicroseconds(100);
-            buttonDown = (digitalRead(PIN_RESET) == LOW);
-        }
-        if (!buttonDown) {
-            unpoweredBoot = true;
-            return;
-        }
+    if (powerOnReset && !buttonHeldToPowerOn()) {
+        refusedPowerOn = true;
+        return;
     }
     powerLatchOn();
 }
@@ -399,10 +418,10 @@ static void statusTick() {
 
 // ---- setup / loop --------------------------------------------------------------
 void setup() {
-    if (unpoweredBoot) {
-        // Powered up with no button press and no latch (USB just unplugged, see
-        // initVariant). Do nothing - no radio init, nothing that could be cut
-        // off half-way - and wait for the rail to disappear.
+    if (refusedPowerOn) {
+        // Button let go too soon, or never pressed (see initVariant). Do
+        // nothing - no radio init, nothing that could be cut off half-way - and
+        // wait for the rail to disappear.
         for (;;) {
             __WFI();
         }

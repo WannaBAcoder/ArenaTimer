@@ -53,7 +53,10 @@ Power on with the button, release it. Expected debug log, roughly:
 - [ ] If flashing fails: 6 fast blinks and the board powers itself off. Fall back to the manual
       loader in `Software/RA08H_p2p_bridge/README.md` and note what the debug log said.
 - [ ] A board that already has the P2P firmware does NOT reflash on later boots.
-- [ ] Tap the button for ~20 ms during power-up: it still latches (try a few times).
+- [ ] A tap or a press shorter than ~0.7 s does NOT turn the board on (it dies on release).
+- [ ] Holding for about 0.7 s turns it on: the blue LED lights once it has registered, and it
+      stays on after release. Try a few times, including a slightly wobbly press.
+- [ ] Unplugging USB leaves the board off.
 - [ ] Holding the button through the whole boot: no command is sent when released.
 
 ## 4. Role jumpers
