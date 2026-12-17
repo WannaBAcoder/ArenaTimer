@@ -50,8 +50,8 @@ int32_t loraSecondsSinceHeard(uint8_t role) {
 // side STATUS_INTERVAL_MS), so a healthy remote is never silent for more than
 // ~68 s. LoRa has no ack, so a single heartbeat can be lost to a collision or
 // a hand over the antenna - hence two thresholds instead of one.
-#define LINK_STALE_AFTER_S 35    // longer than any healthy gap: one heartbeat missed
-#define LINK_OFFLINE_AFTER_S 60 // two missed in a row
+#define LINK_STALE_AFTER_S 90    // longer than any healthy gap: one heartbeat missed
+#define LINK_OFFLINE_AFTER_S 150 // two missed in a row
 
 LinkState loraLinkState(uint8_t role) {
     if (role < 1 || role > 3) return LINK_WAITING;
