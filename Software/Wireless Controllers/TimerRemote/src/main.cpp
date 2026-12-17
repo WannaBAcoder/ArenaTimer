@@ -43,7 +43,7 @@
 #define POWERON_HOLD_MS 700
 #endif
 #define POWERON_BOUNCE_MS 20
-#define STATUS_INTERVAL_MS 60000UL
+#define STATUS_INTERVAL_MS 15000UL
 // Minimum spacing between two consecutive transmissions: lets one packet
 // leave the antenna before the next AT command arrives.
 #define MIN_TX_GAP_MS 120
