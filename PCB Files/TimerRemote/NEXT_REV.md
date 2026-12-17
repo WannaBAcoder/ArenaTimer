@@ -49,6 +49,10 @@ hold-to-power-off cannot turn the board off while plugged in.
   keyed/protected input.
 - ERC: add PWR_FLAG on GND and VBUS (the two power_pin_not_driven errors);
   refresh the RA-08H symbol (lib_symbol_mismatch warning).
+- Battery divider R21/R22: change 1M/1M to 100k/100k (same 100k part as R15/R16,
+  LCSC C25741). The 500k node was too sensitive to leakage: two Judge boards read
+  5-10% low and crept up over ~15 s after power-on until the divider was
+  stiffened on the bench. Cost is ~20 uA while on. Firmware needs no change.
 - Cosmetic: name the PA4 net `VSYS_SENSE` instead of `Net-(U2-PA4)`.
 - If the BUZZER button detunes the antenna on the bench, move it or reassign
   button roles (decided: firmware-side workaround only if it shows up).

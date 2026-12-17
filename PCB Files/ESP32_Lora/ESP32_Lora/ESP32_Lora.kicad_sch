@@ -5955,12 +5955,6 @@
 		(uuid "ff7c0272-7eeb-420b-b210-64f822caf2b4")
 	)
 	(junction
-		(at 283.21 228.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "02ec1af7-a2e0-4775-91a0-1402947419ef")
-	)
-	(junction
 		(at 217.17 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5971,6 +5965,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0ec4bb01-933c-46c8-9d70-e507233f13ed")
+	)
+	(junction
+		(at 113.03 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0f810ddb-df29-4e48-939f-b20fdca20492")
 	)
 	(junction
 		(at 114.3 91.44)
@@ -6003,22 +6003,10 @@
 		(uuid "2405156c-f7f2-4114-947e-2a07c06ada10")
 	)
 	(junction
-		(at 163.83 66.04)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "31cf416f-6a7f-4225-9b1d-d2721a88d2e9")
-	)
-	(junction
 		(at 313.69 128.27)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "31da0dda-93a4-4a2a-bfe7-dadbdc734bec")
-	)
-	(junction
-		(at 144.78 66.04)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3a0f170c-d739-4d9f-bea3-9c64a7c656da")
 	)
 	(junction
 		(at 331.47 53.34)
@@ -6031,6 +6019,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3c5b8283-0e7b-4b1e-afb7-1f9bd0f60aeb")
+	)
+	(junction
+		(at 166.37 57.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3c952a8d-c457-4637-90b8-49ef6eefa544")
 	)
 	(junction
 		(at 168.91 232.41)
@@ -6051,22 +6045,10 @@
 		(uuid "5d8fdf54-924a-412a-817c-1501266e2427")
 	)
 	(junction
-		(at 71.12 27.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "66dbc2cc-94da-4090-a8d4-bd1b376cb00b")
-	)
-	(junction
 		(at 81.28 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "67a163f3-2fc4-4f44-b1d6-da97f9695180")
-	)
-	(junction
-		(at 261.62 234.95)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6834dc13-5059-4952-a96d-6fe21f02b39d")
 	)
 	(junction
 		(at 91.44 27.94)
@@ -6075,16 +6057,28 @@
 		(uuid "6e089998-aa08-4d26-b266-0ff14af0145d")
 	)
 	(junction
+		(at 176.53 57.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "750e14c0-ac53-4fb0-ab15-7385b8e3de94")
+	)
+	(junction
 		(at 53.34 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8c423464-8cc5-4fc6-ab79-cbfd7f57fa1c")
 	)
 	(junction
-		(at 113.03 66.04)
+		(at 77.47 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "99d51399-6ce8-4d87-9939-8b8be77d6200")
+		(uuid "9df82f82-447e-4e2d-b629-984b7aec2230")
+	)
+	(junction
+		(at 50.8 27.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a302ad31-79a5-4af7-977e-9cf9fbf0a746")
 	)
 	(junction
 		(at 321.31 53.34)
@@ -6133,6 +6127,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "eacba54b-7ec5-4817-9459-e321abd18741")
+	)
+	(junction
+		(at 215.9 240.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f183e0a6-111e-4a0b-bcb0-9efaf0020046")
 	)
 	(junction
 		(at 77.47 57.15)
@@ -6318,23 +6318,13 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 27.94) (xy 81.28 27.94)
+			(xy 191.77 57.15) (xy 191.77 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "068b3965-5cc9-4317-bf70-e3b2e9030434")
-	)
-	(wire
-		(pts
-			(xy 93.98 91.44) (xy 93.98 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06d6837f-188e-40f2-818c-67cf51a4b756")
+		(uuid "066d76c0-7ea6-4f22-9050-f63e5988a04b")
 	)
 	(wire
 		(pts
@@ -6398,6 +6388,16 @@
 	)
 	(wire
 		(pts
+			(xy 123.19 219.71) (xy 139.7 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d22d95f-e7cd-4567-aa17-734a8c445d33")
+	)
+	(wire
+		(pts
 			(xy 46.99 53.34) (xy 49.53 53.34)
 		)
 		(stroke
@@ -6408,7 +6408,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 228.6) (xy 261.62 234.95)
+			(xy 261.62 228.6) (xy 261.62 238.76)
 		)
 		(stroke
 			(width 0)
@@ -6448,16 +6448,6 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 234.95) (xy 261.62 238.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "156adbd4-788d-4874-a10e-49ed8ecb6990")
-	)
-	(wire
-		(pts
 			(xy 53.34 232.41) (xy 53.34 234.95)
 		)
 		(stroke
@@ -6465,16 +6455,6 @@
 			(type default)
 		)
 		(uuid "16c17913-fa20-4148-8060-d9533ca41b24")
-	)
-	(wire
-		(pts
-			(xy 261.62 234.95) (xy 269.24 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17259e2a-8f2d-4bb0-8412-924b5ddb33c1")
 	)
 	(wire
 		(pts
@@ -6518,6 +6498,16 @@
 	)
 	(wire
 		(pts
+			(xy 66.04 20.32) (xy 77.47 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d6fedca-77f6-48e8-89b5-63c1e9905bc4")
+	)
+	(wire
+		(pts
 			(xy 219.71 66.04) (xy 219.71 67.31)
 		)
 		(stroke
@@ -6525,6 +6515,16 @@
 			(type default)
 		)
 		(uuid "1fc265c2-676e-4eca-9e1a-0af4e54f1b5f")
+	)
+	(wire
+		(pts
+			(xy 215.9 238.76) (xy 215.9 240.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "206d44dd-1d56-4a26-8ced-ad0052f24494")
 	)
 	(wire
 		(pts
@@ -6568,7 +6568,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 66.04) (xy 144.78 66.04)
+			(xy 129.54 66.04) (xy 163.83 66.04)
 		)
 		(stroke
 			(width 0)
@@ -6598,7 +6598,7 @@
 	)
 	(wire
 		(pts
-			(xy 283.21 228.6) (xy 294.64 228.6)
+			(xy 278.13 228.6) (xy 294.64 228.6)
 		)
 		(stroke
 			(width 0)
@@ -6678,7 +6678,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 240.03) (xy 224.79 240.03)
+			(xy 199.39 240.03) (xy 215.9 240.03)
 		)
 		(stroke
 			(width 0)
@@ -6808,13 +6808,33 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 66.04) (xy 144.78 69.85)
+			(xy 215.9 229.87) (xy 215.9 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "46335583-3f40-42ef-b7f1-4264fc9223ab")
+		(uuid "45e17c13-7b02-4969-9478-bbf9e29add2b")
+	)
+	(wire
+		(pts
+			(xy 191.77 68.58) (xy 191.77 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46ef44c7-b802-4f91-a8b4-7fd25c87609d")
+	)
+	(wire
+		(pts
+			(xy 166.37 57.15) (xy 166.37 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "478df3b6-ec6a-4b79-8b6b-65dc699d6551")
 	)
 	(wire
 		(pts
@@ -6898,17 +6918,17 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 217.17) (xy 113.03 217.17)
+			(xy 50.8 27.94) (xy 50.8 26.67)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "50da4118-3c56-4b63-9f76-682e58748afe")
+		(uuid "5110d0e4-77e2-4546-ab87-7ddbbd29e4f6")
 	)
 	(wire
 		(pts
-			(xy 66.04 27.94) (xy 71.12 27.94)
+			(xy 66.04 27.94) (xy 77.47 27.94)
 		)
 		(stroke
 			(width 0)
@@ -7088,26 +7108,6 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 66.04) (xy 163.83 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ff3022e-a999-4160-aff1-d02fb71cb4ea")
-	)
-	(wire
-		(pts
-			(xy 166.37 66.04) (xy 163.83 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "611cc14a-f1f8-4569-b8a2-9a1176c63305")
-	)
-	(wire
-		(pts
 			(xy 113.03 77.47) (xy 113.03 76.2)
 		)
 		(stroke
@@ -7135,16 +7135,6 @@
 			(type default)
 		)
 		(uuid "64272e11-32f1-4395-9277-42b7da34ea26")
-	)
-	(wire
-		(pts
-			(xy 113.03 64.77) (xy 113.03 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "64d2c2ff-a37c-4d2c-bc17-18208c607239")
 	)
 	(wire
 		(pts
@@ -7198,13 +7188,13 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 219.71) (xy 113.03 219.71)
+			(xy 96.52 217.17) (xy 115.57 217.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "68e2916f-1746-43c9-af29-68e5cd3eb076")
+		(uuid "670e7ffa-68fa-4695-8728-ab83926ab5e7")
 	)
 	(wire
 		(pts
@@ -7225,6 +7215,16 @@
 			(type default)
 		)
 		(uuid "69ef00b0-e494-4078-865d-97ea5be1f681")
+	)
+	(wire
+		(pts
+			(xy 176.53 57.15) (xy 166.37 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d8a931b-8398-4b71-9214-fddb4fbcc073")
 	)
 	(wire
 		(pts
@@ -7288,6 +7288,16 @@
 	)
 	(wire
 		(pts
+			(xy 77.47 20.32) (xy 77.47 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "717f2321-aa14-4165-86be-2b2207d45093")
+	)
+	(wire
+		(pts
 			(xy 260.35 95.25) (xy 254 95.25)
 		)
 		(stroke
@@ -7305,16 +7315,6 @@
 			(type default)
 		)
 		(uuid "72944483-d9cb-4287-94fe-e8c21d61c297")
-	)
-	(wire
-		(pts
-			(xy 166.37 73.66) (xy 166.37 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "72b9e15e-a67e-4eaf-b541-6dba8b161522")
 	)
 	(wire
 		(pts
@@ -7368,6 +7368,16 @@
 	)
 	(wire
 		(pts
+			(xy 93.98 91.44) (xy 93.98 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78f04208-b86c-454c-bc37-9f9cb17a8c8e")
+	)
+	(wire
+		(pts
 			(xy 53.34 248.92) (xy 63.5 248.92)
 		)
 		(stroke
@@ -7395,16 +7405,6 @@
 			(type default)
 		)
 		(uuid "7b09dbb3-71f9-4879-9417-3c4ee571aac8")
-	)
-	(wire
-		(pts
-			(xy 278.13 228.6) (xy 283.21 228.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7bf2e522-434c-40fe-a8c5-13e28dc9dd9a")
 	)
 	(wire
 		(pts
@@ -7468,13 +7468,13 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 81.28) (xy 194.31 81.28)
+			(xy 201.93 81.28) (xy 215.9 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "829abf21-d1ae-4ba4-a25e-8cfb4f44a153")
+		(uuid "80e6964a-acea-43a4-83f3-f1df73774367")
 	)
 	(wire
 		(pts
@@ -7688,6 +7688,16 @@
 	)
 	(wire
 		(pts
+			(xy 176.53 68.58) (xy 176.53 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b39ac67-fc2a-4388-b8a3-32ab69292a21")
+	)
+	(wire
+		(pts
 			(xy 179.07 91.44) (xy 194.31 91.44)
 		)
 		(stroke
@@ -7828,6 +7838,16 @@
 	)
 	(wire
 		(pts
+			(xy 166.37 57.15) (xy 144.78 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "acab9608-0fd2-4153-bfb2-a318ef62b903")
+	)
+	(wire
+		(pts
 			(xy 81.28 27.94) (xy 91.44 27.94)
 		)
 		(stroke
@@ -7858,16 +7878,6 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 27.94) (xy 71.12 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b21b6b1a-1d6b-49a2-8624-5f1d2544742b")
-	)
-	(wire
-		(pts
 			(xy 111.76 27.94) (xy 119.38 27.94)
 		)
 		(stroke
@@ -7888,6 +7898,16 @@
 	)
 	(wire
 		(pts
+			(xy 176.53 59.69) (xy 176.53 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4f10ddb-759d-4e62-a090-d1fc279155fb")
+	)
+	(wire
+		(pts
 			(xy 394.97 165.1) (xy 394.97 166.37)
 		)
 		(stroke
@@ -7895,6 +7915,16 @@
 			(type default)
 		)
 		(uuid "b5555789-8c74-4fda-a1ce-b3989aecefc6")
+	)
+	(wire
+		(pts
+			(xy 77.47 27.94) (xy 81.28 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b65703dd-c258-4d12-9058-0c83477649ca")
 	)
 	(wire
 		(pts
@@ -7978,6 +8008,16 @@
 	)
 	(wire
 		(pts
+			(xy 52.07 20.32) (xy 52.07 17.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bead42f3-e585-44ca-9037-e535521ebb9e")
+	)
+	(wire
+		(pts
 			(xy 199.39 196.85) (xy 199.39 198.12)
 		)
 		(stroke
@@ -8058,16 +8098,6 @@
 	)
 	(wire
 		(pts
-			(xy 283.21 234.95) (xy 276.86 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c71f95c2-4a94-4a6a-9dc2-428587908899")
-	)
-	(wire
-		(pts
 			(xy 215.9 198.12) (xy 215.9 200.66)
 		)
 		(stroke
@@ -8128,6 +8158,16 @@
 	)
 	(wire
 		(pts
+			(xy 96.52 219.71) (xy 115.57 219.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cad75746-f856-41da-9d82-f3a551d495ce")
+	)
+	(wire
+		(pts
 			(xy 46.99 33.02) (xy 50.8 33.02)
 		)
 		(stroke
@@ -8145,6 +8185,16 @@
 			(type default)
 		)
 		(uuid "cd076d18-f077-4fda-8aea-f9082966b560")
+	)
+	(wire
+		(pts
+			(xy 113.03 66.04) (xy 113.03 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce0ab91c-a35f-4f1c-a206-5e66f2ddbafe")
 	)
 	(wire
 		(pts
@@ -8288,6 +8338,16 @@
 	)
 	(wire
 		(pts
+			(xy 123.19 217.17) (xy 139.7 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc93caaa-f227-4a77-ba13-6f160c7f4e28")
+	)
+	(wire
+		(pts
 			(xy 283.21 200.66) (xy 294.64 200.66)
 		)
 		(stroke
@@ -8328,6 +8388,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 240.03) (xy 224.79 240.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "def00d15-6d4e-4006-a29d-1cc8c90def5b")
+	)
+	(wire
+		(pts
 			(xy 77.47 57.15) (xy 49.53 57.15)
 		)
 		(stroke
@@ -8348,6 +8418,16 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 57.15) (xy 144.78 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e046ba6a-ff6d-4938-9abd-968a97f77dd7")
+	)
+	(wire
+		(pts
 			(xy 100.33 234.95) (xy 100.33 248.92)
 		)
 		(stroke
@@ -8355,6 +8435,26 @@
 			(type default)
 		)
 		(uuid "e2240eef-4939-43d5-88a8-58c7fd378776")
+	)
+	(wire
+		(pts
+			(xy 52.07 20.32) (xy 58.42 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e24940ed-c264-4a7c-902a-32e4d800a137")
+	)
+	(wire
+		(pts
+			(xy 176.53 57.15) (xy 191.77 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3574724-4b69-40f3-826b-b4872f28afd8")
 	)
 	(wire
 		(pts
@@ -8425,6 +8525,16 @@
 			(type default)
 		)
 		(uuid "ed4d2126-daad-49d7-a1d6-e396423c87ce")
+	)
+	(wire
+		(pts
+			(xy 179.07 81.28) (xy 194.31 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee285df9-bc40-405e-92eb-98805a16491b")
 	)
 	(wire
 		(pts
@@ -8505,16 +8615,6 @@
 			(type default)
 		)
 		(uuid "f6025fc2-d7eb-42a3-a5db-5b96c5de80b8")
-	)
-	(wire
-		(pts
-			(xy 283.21 228.6) (xy 283.21 234.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6c25f5b-bb38-49e0-af29-460237e330a2")
 	)
 	(wire
 		(pts
@@ -8696,6 +8796,16 @@
 		)
 		(uuid "187697f0-ce65-4e9b-be39-e2e31b86e0b0")
 	)
+	(label "MCU_UART0_TX"
+		(at 215.9 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1b06cbb9-4984-443a-b8c9-b0a8b91144e8")
+	)
 	(label "2.4GHz"
 		(at 346.71 53.34 0)
 		(effects
@@ -8746,16 +8856,6 @@
 		)
 		(uuid "2b4ce759-4e6d-431f-be92-0c097dde7368")
 	)
-	(label "BORDER_LEDS"
-		(at 113.03 219.71 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2b684383-351a-4440-ab61-bd6b54ca94fa")
-	)
 	(label "MCU_UART0_TX"
 		(at 113.03 204.47 180)
 		(effects
@@ -8775,6 +8875,16 @@
 			(justify left bottom)
 		)
 		(uuid "2d7a4733-6788-455f-8e92-a1f0d9f5509c")
+	)
+	(label "DIGIT_LEDS"
+		(at 139.7 217.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "31c3f567-5289-44c1-a633-1cbe7fae6b7d")
 	)
 	(label "D32"
 		(at 386.08 200.66 180)
@@ -8866,15 +8976,15 @@
 		)
 		(uuid "5a44f2f6-0ddc-4bfa-afb1-627effc29e2b")
 	)
-	(label "DIGIT_LEDS"
-		(at 113.03 217.17 180)
+	(label "BORDER_LEDS"
+		(at 139.7 219.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "64672495-6b81-425c-a719-208950f6486b")
+		(uuid "5fef3c0b-8604-4128-9efa-7a671664452f")
 	)
 	(label "MCU_UART0_RX"
 		(at 113.03 207.01 180)
@@ -8945,16 +9055,6 @@
 			(justify right bottom)
 		)
 		(uuid "80f2d9b0-dcda-4d6c-bea3-29368679e1dc")
-	)
-	(label "MCU_UART0_TX"
-		(at 194.31 81.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "86f4b6fe-8f20-4355-be12-42dcb8b90742")
 	)
 	(label "nRED_RDY_BTN"
 		(at 113.03 222.25 180)
@@ -9277,6 +9377,99 @@
 		(uuid "f5789d6e-b6a8-4a32-84f6-1ca3f8858922")
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 215.9 234.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0186e0e3-1211-4ed5-b5a4-ad861f19736a")
+		(property "Reference" "R20"
+			(at 218.44 233.6799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 218.44 236.2199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 216.916 235.204 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 215.9 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 215.9 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "01eacc21-08f9-4076-b8c2-577ff4c0f9f4")
+		)
+		(pin "1"
+			(uuid "ac83c241-964b-4c3f-8ac1-a364edb668df")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 166.37 140.97 0)
 		(unit 1)
@@ -9348,6 +9541,187 @@
 			(project "ESP32_Lora"
 				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
 					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 191.77 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0ed1b55f-34c3-4735-b12b-d49424ac3c56")
+		(property "Reference" "#PWR044"
+			(at 191.77 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 191.77 72.644 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 191.77 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 191.77 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "43fca3fe-369d-4344-8ba6-5d2805a1dfed")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "#PWR044")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 176.53 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "131a164d-bb1a-4771-8e3e-0f15ef609f89")
+		(property "Reference" "C13"
+			(at 180.34 62.2299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 180.34 64.7699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 177.4952 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 176.53 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 176.53 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 176.53 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 176.53 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b884854c-1d2f-478a-a762-19d1fc4ab01b")
+		)
+		(pin "2"
+			(uuid "b6c10a80-44c3-45bf-a853-4bccc4f1fa66")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -9665,6 +10039,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 176.53 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ebbe346-c5fa-4c8c-9c42-85ec647f727f")
+		(property "Reference" "#PWR042"
+			(at 176.53 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 176.53 72.644 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 176.53 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 176.53 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 176.53 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d0beabe1-bf03-4b2b-9fc2-00242240384a")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "#PWR042")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 113.03 72.39 0)
 		(unit 1)
@@ -9867,6 +10318,84 @@
 			(project "ESP32_Lora"
 				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
 					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 215.9 229.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "26da0b83-7267-46f4-93b5-229f20ad5e9a")
+		(property "Reference" "#PWR043"
+			(at 215.9 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 215.9 224.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 215.9 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d20a0237-3d7f-46fb-a9b7-c0fd9383dd3b")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -10433,84 +10962,6 @@
 			(project "ESP32_Lora"
 				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
 					(reference "#PWR0117")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 93.98 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "388bd77f-43c9-4eb9-ac43-41f808a9bc49")
-		(property "Reference" "#PWR0111"
-			(at 93.98 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 93.98 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 93.98 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 93.98 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "81ab791e-b94f-416b-a590-2547eddc7571")
-		)
-		(instances
-			(project "ESP32_Lora"
-				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
-					(reference "#PWR0111")
 					(unit 1)
 				)
 			)
@@ -11431,84 +11882,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3.3V")
-		(at 113.03 64.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4b8ab17d-ebcc-4ace-b249-1db14c30cb12")
-		(property "Reference" "#PWR031"
-			(at 113.03 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3.3V"
-			(at 113.03 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 113.03 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 113.03 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 113.03 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b6828ceb-34cb-47fc-b580-96bbb574674a")
-		)
-		(instances
-			(project "ESP32_Lora"
-				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
-					(reference "#PWR031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 81.28 38.1 0)
 		(unit 1)
@@ -11580,6 +11953,83 @@
 			(project "ESP32_Lora"
 				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
 					(reference "#PWR080")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 52.07 17.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d009edc-c4f9-4f6b-ac72-5be17635dd1a")
+		(property "Reference" "#PWR098"
+			(at 52.07 21.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 52.07 13.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 52.07 17.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 52.07 17.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 52.07 17.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4db6ebc0-0f49-4d09-bd93-8d7e5d2a694b")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -11735,6 +12185,107 @@
 			(project "ESP32_Lora"
 				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
 					(reference "#PWR094")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 119.38 219.71 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "507cc2f4-5304-4839-9ec6-0f90aa439d93")
+		(property "Reference" "R21"
+			(at 119.634 222.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330 ohm"
+			(at 119.888 224.282 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 119.634 218.694 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RES, 330 ohm, 1/20W, 1%, 0402"
+			(at 119.38 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25104"
+			(at 119.38 219.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 119.38 219.71 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2b4b9dcf-c029-48f5-af10-7533d9873327")
+		)
+		(pin "2"
+			(uuid "f50e565d-2b3a-46c6-bbba-c7baf2bf475c")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -11974,7 +12525,7 @@
 				)
 			)
 		)
-		(property "LCSC PN" "C367648 "
+		(property "LCSC" "C367648 "
 			(at 67.31 40.64 90)
 			(hide yes)
 			(show_name no)
@@ -12951,6 +13502,108 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 119.38 217.17 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7631ed75-b0d2-4c57-9396-3062f2f97e11")
+		(property "Reference" "R9"
+			(at 119.38 210.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330 ohm"
+			(at 119.38 213.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 119.634 216.154 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RES, 330 ohm, 1/20W, 1%, 0402"
+			(at 119.38 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25104"
+			(at 119.38 217.17 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 119.38 217.17 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d2fe23d4-82a4-4a8b-ab01-1635a65b6dca")
+		)
+		(pin "2"
+			(uuid "b8266abb-a5f2-4f6b-88c0-f818c77f90fe")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:D_Schottky")
 		(at 62.23 27.94 180)
 		(unit 1)
@@ -12960,10 +13613,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7e061eb8-7ffa-4f53-8164-f07dfddd04d4")
 		(property "Reference" "D1"
-			(at 62.5475 21.59 0)
+			(at 62.484 25.146 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12973,7 +13625,7 @@
 			)
 		)
 		(property "Value" "BAT760-7"
-			(at 62.5475 24.13 0)
+			(at 62.23 30.734 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13036,6 +13688,110 @@
 			(project "ESP32_Lora"
 				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
 					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 191.77 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7ef5efb1-47bc-4714-b80e-392b9b46d2d7")
+		(property "Reference" "C18"
+			(at 195.58 62.2299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF, 25V"
+			(at 195.58 64.7699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 192.7352 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 191.77 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "67b9ac8b-b22a-425e-bced-8d4a825290c2")
+		)
+		(pin "2"
+			(uuid "234a84a1-407e-435f-b19c-676e991d1270")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -14628,6 +15384,185 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+5V")
+		(at 50.8 26.67 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ba6311d-b293-4699-a366-31049ca9b950")
+		(property "Reference" "#PWR0110"
+			(at 50.8 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 48.514 22.606 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 50.8 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "93dd0d61-a7c2-4480-8603-d3cba1bb0658")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "#PWR0110")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 198.12 81.28 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9e4f8e32-3abd-47a1-8032-ff73b4b6153a")
+		(property "Reference" "R8"
+			(at 200.406 83.82 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1K"
+			(at 200.406 86.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 198.374 80.264 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 198.12 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RES, 1k ohm, 1/20W, 1%, 0402"
+			(at 198.12 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C11702"
+			(at 198.12 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 198.12 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3694e138-c14d-497f-834c-1a7b3f72e8a2")
+		)
+		(pin "2"
+			(uuid "a5d9d041-85ce-431d-a62e-14d0c849fc25")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 129.54 77.47 0)
 		(unit 1)
@@ -15115,6 +16050,97 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 62.23 20.32 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b09079b7-ad92-4fd6-8edc-f5ebd6a97c05")
+		(property "Reference" "D2"
+			(at 62.5475 13.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT760-7"
+			(at 62.5475 16.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 62.23 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 62.23 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 62.23 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C124187 "
+			(at 62.23 20.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3129b3a0-9c1a-474e-a8cd-03c92c8ad781")
+		)
+		(pin "1"
+			(uuid "5cbe0ba1-9dc3-49bb-8803-6e3ee6dade41")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 313.69 139.7 0)
 		(unit 1)
@@ -15360,107 +16386,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 273.05 234.95 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ce4b0e17-c007-440a-bffa-247178a25727")
-		(property "Reference" "C13"
-			(at 273.05 239.776 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100nF"
-			(at 273.05 242.316 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 276.86 233.9848 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 273.05 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 273.05 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 273.05 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 273.05 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8e819094-e49b-4930-8f73-f78ba61eb44c")
-		)
-		(pin "2"
-			(uuid "9d4fd25f-a29b-4261-a7fb-ecf478b0b5dd")
-		)
-		(instances
-			(project "ESP32_Lora"
-				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
-					(reference "C13")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 330.2 139.7 0)
 		(unit 1)
@@ -15678,7 +16603,7 @@
 				)
 			)
 		)
-		(property "LCSC PN" "C367648 "
+		(property "LCSC" "C367648 "
 			(at 67.31 38.1 90)
 			(hide yes)
 			(show_name no)
@@ -15952,84 +16877,6 @@
 			(project "ESP32_Lora"
 				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
 					(reference "#PWR089")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 71.12 25.4 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e3aa3d17-5856-44d1-b50c-d1586d4e5139")
-		(property "Reference" "#PWR0110"
-			(at 71.12 29.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 71.12 20.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 71.12 25.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "48d1ba4b-5a64-408a-96c9-e838a8852bdb")
-		)
-		(instances
-			(project "ESP32_Lora"
-				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
-					(reference "#PWR0110")
 					(unit 1)
 				)
 			)
@@ -16942,6 +17789,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+5V")
+		(at 93.98 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa58f856-4834-4f2b-898e-3e8bfb1a8b9c")
+		(property "Reference" "#PWR0111"
+			(at 93.98 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 91.694 84.836 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 93.98 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 93.98 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "14a029b4-60fa-494b-8903-5c2eba1d7b24")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "#PWR0111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 119.38 33.02 0)
 		(unit 1)
@@ -17040,6 +17965,84 @@
 			(project "ESP32_Lora"
 				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
 					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 113.03 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fc59ed9b-893a-4d3e-93af-c01f2667ac8d")
+		(property "Reference" "#PWR0112"
+			(at 113.03 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 110.744 59.436 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 113.03 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 113.03 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 113.03 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c5807506-47c5-4c44-9403-413ed5ab64d2")
+		)
+		(instances
+			(project "ESP32_Lora"
+				(path "/3ea10677-c582-47a8-bbd3-817c5fa3f1e5"
+					(reference "#PWR0112")
 					(unit 1)
 				)
 			)

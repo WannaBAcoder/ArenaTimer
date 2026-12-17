@@ -5,7 +5,7 @@
 	(uuid "a502d111-869c-4ffb-960f-5db266c8a405")
 	(paper "B")
 	(lib_symbols
-		(symbol "Connector:Conn_01x06_Pin"
+		(symbol "Connector:Conn_01x07_Pin"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -16,7 +16,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 7.62 0)
+				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -25,7 +25,7 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x06_Pin"
+			(property "Value" "Conn_01x07_Pin"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -57,7 +57,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x06, script generated"
+			(property "Description" "Generic connector, single row, 01x07, script generated"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -100,7 +100,18 @@
 					)
 				)
 			)
-			(symbol "Conn_01x06_Pin_1_1"
+			(symbol "Conn_01x07_Pin_1_1"
+				(rectangle
+					(start 0.8636 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
 				(rectangle
 					(start 0.8636 5.207)
 					(end 0 4.953)
@@ -165,6 +176,18 @@
 					)
 					(fill
 						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 7.62) (xy 0.8636 7.62)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 				(polyline
@@ -240,7 +263,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 5.08 180)
+					(at 5.08 7.62 180)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -258,7 +281,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 2.54 180)
+					(at 5.08 5.08 180)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -276,7 +299,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 0 180)
+					(at 5.08 2.54 180)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -294,7 +317,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -2.54 180)
+					(at 5.08 0 180)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -312,7 +335,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -5.08 180)
+					(at 5.08 -2.54 180)
 					(length 3.81)
 					(name "Pin_5"
 						(effects
@@ -330,7 +353,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -7.62 180)
+					(at 5.08 -5.08 180)
 					(length 3.81)
 					(name "Pin_6"
 						(effects
@@ -340,6 +363,24 @@
 						)
 					)
 					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -7.62 180)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3580,6 +3621,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 236.22) (xy 254 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15471d8b-4ba0-48b4-82b4-f44d4ff9d14e")
+	)
+	(wire
+		(pts
 			(xy 240.03 105.41) (xy 240.03 107.95)
 		)
 		(stroke
@@ -3660,16 +3711,6 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 243.84) (xy 260.35 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "22df8e96-077a-4fb7-8e34-14b13df84f9b")
-	)
-	(wire
-		(pts
 			(xy 292.1 128.27) (xy 303.53 128.27)
 		)
 		(stroke
@@ -3700,16 +3741,6 @@
 	)
 	(wire
 		(pts
-			(xy 254 238.76) (xy 254 236.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d772ece-a41d-4029-8314-8ecaba052168")
-	)
-	(wire
-		(pts
 			(xy 245.11 251.46) (xy 247.65 251.46)
 		)
 		(stroke
@@ -3717,16 +3748,6 @@
 			(type default)
 		)
 		(uuid "363e7b0a-fa9d-4485-93ff-321035227cd8")
-	)
-	(wire
-		(pts
-			(xy 245.11 246.38) (xy 260.35 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "373a8259-fc69-4335-9e01-80427a24ed2b")
 	)
 	(wire
 		(pts
@@ -3747,6 +3768,16 @@
 			(type default)
 		)
 		(uuid "3ea50025-f2f4-4f85-8e31-a3a0bae682c5")
+	)
+	(wire
+		(pts
+			(xy 245.11 248.92) (xy 260.35 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4053cb4d-9309-4f67-b913-bc1efe463f72")
 	)
 	(wire
 		(pts
@@ -3817,6 +3848,16 @@
 			(type default)
 		)
 		(uuid "4768d45f-d0f8-4dc5-afe3-123bc7331c18")
+	)
+	(wire
+		(pts
+			(xy 245.11 238.76) (xy 260.35 238.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "487d7a9d-e9f3-41b5-8aca-a1508bb95329")
 	)
 	(wire
 		(pts
@@ -3947,6 +3988,16 @@
 			(type default)
 		)
 		(uuid "695b0c9e-6528-4d85-a456-53aac1d8f049")
+	)
+	(wire
+		(pts
+			(xy 245.11 243.84) (xy 260.35 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b321153-a0d2-4cfa-8fd4-446c3542c221")
 	)
 	(wire
 		(pts
@@ -4180,16 +4231,6 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 238.76) (xy 254 238.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a160942d-c498-4cb2-ab96-548a9a1c8938")
-	)
-	(wire
-		(pts
 			(xy 146.05 139.7) (xy 146.05 138.43)
 		)
 		(stroke
@@ -4326,7 +4367,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b4439f2d-6397-40b5-bb46-2f67bc59ed49")
+		(uuid "b5815788-8c9b-44e9-9d3f-97e8964ca5c2")
 	)
 	(wire
 		(pts
@@ -4460,13 +4501,13 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 248.92) (xy 260.35 248.92)
+			(xy 245.11 246.38) (xy 260.35 246.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dd621b21-1a4f-4d1b-80c0-0903e24fcb56")
+		(uuid "de29092d-2581-42a9-90f2-ef15b618a574")
 	)
 	(wire
 		(pts
@@ -4507,6 +4548,16 @@
 			(type default)
 		)
 		(uuid "e7d89f32-690c-4608-83af-505d661ccdcb")
+	)
+	(wire
+		(pts
+			(xy 245.11 236.22) (xy 254 236.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebc4fe0c-c7cf-42fb-accf-8ea6440c9d84")
 	)
 	(wire
 		(pts
@@ -4629,14 +4680,14 @@
 		(uuid "0755fdac-483e-47e9-add0-31045f868686")
 	)
 	(label "MCU_RST"
-		(at 260.35 241.3 180)
+		(at 260.35 238.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "17d4ffce-72db-4d9d-bfde-1fa08de5ddfa")
+		(uuid "152b75fa-fb7c-48f9-85f2-78a3ed4bdcec")
 	)
 	(label "2.4GHz"
 		(at 342.9 128.27 0)
@@ -4657,6 +4708,16 @@
 			(justify right bottom)
 		)
 		(uuid "213dd221-463c-48a5-bc7f-34a597641746")
+	)
+	(label "PWR_BTN"
+		(at 260.35 248.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "228f940e-e52f-43fd-82b7-c3f87c9e7af5")
 	)
 	(label "RADIO_RST"
 		(at 134.62 130.81 180)
@@ -4717,16 +4778,6 @@
 			(justify left bottom)
 		)
 		(uuid "39d3acd5-5db6-454d-8b58-e696bd46e6e5")
-	)
-	(label "SWDIO"
-		(at 260.35 243.84 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3c8f0a9f-1201-4011-ba54-09900b2ebe2f")
 	)
 	(label "MCU_UART_RX"
 		(at 252.73 137.16 0)
@@ -4818,26 +4869,6 @@
 		)
 		(uuid "7f75645e-c62e-43fc-a6c9-59ec4e89b900")
 	)
-	(label "SWDCLK"
-		(at 260.35 246.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7fc5250e-9732-4d65-b221-6a755e9af070")
-	)
-	(label "nRESET_BTN"
-		(at 179.07 238.76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "89e150d7-fa78-4f26-8b29-2e53ebafca97")
-	)
 	(label "nRESET_BTN"
 		(at 316.23 196.85 0)
 		(effects
@@ -4858,15 +4889,15 @@
 		)
 		(uuid "9c09c932-4748-4f76-bd8a-7870bbcb0b22")
 	)
-	(label "MCU_DEBG_TX"
-		(at 260.35 248.92 180)
+	(label "PWR_BTN"
+		(at 179.07 238.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "af73b244-aeb0-4f82-80c8-f889f7e31b91")
+		(uuid "a87bf8a7-fc62-4241-bc05-52913d5089c3")
 	)
 	(label "nTSEL_BTN"
 		(at 113.03 238.76 180)
@@ -4928,6 +4959,16 @@
 		)
 		(uuid "cd1d6f8a-f987-4210-82fd-c73bd1f680b8")
 	)
+	(label "MCU_DEBG_TX"
+		(at 260.35 246.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d57ef68a-a6e7-49ba-b96b-b3389f459b6f")
+	)
 	(label "nBUZZ_BTN"
 		(at 43.18 143.51 0)
 		(effects
@@ -4937,6 +4978,26 @@
 			(justify left bottom)
 		)
 		(uuid "db5117d8-ef79-49da-87f7-7f9efb744f34")
+	)
+	(label "SWDIO"
+		(at 260.35 241.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e2f168d3-d6cb-4738-9cb3-41ed8e57361b")
+	)
+	(label "SWDCLK"
+		(at 260.35 243.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e8e5d1c9-a1b8-44da-ac7d-8eee26a9a24a")
 	)
 	(label "PWR_EN"
 		(at 134.62 161.29 180)
@@ -5988,121 +6049,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_US")
-		(at 160.02 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "30fed2ab-e40a-4922-894e-93f2f0dcb374")
-		(property "Reference" "R21"
-			(at 162.56 97.7899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1M, 1%"
-			(at 162.56 100.3299 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 161.036 99.314 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 160.02 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "RES, 1M, 1/20W, 1%, 0402"
-			(at 160.02 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" ""
-			(at 160.02 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C26083"
-			(at 160.02 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 160.02 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "9f05d8e9-635b-4480-b8a9-b99b969f7b13")
-		)
-		(pin "1"
-			(uuid "8c23dfaf-4c03-4a41-8c6b-b54b6cad4720")
-		)
-		(instances
-			(project "TimerRemote"
-				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
-					(reference "R21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 256.54 111.76 0)
 		(unit 1)
@@ -6438,7 +6384,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x06_Pin")
+		(lib_id "Connector:Conn_01x07_Pin")
 		(at 240.03 243.84 0)
 		(unit 1)
 		(body_style 1)
@@ -6460,6 +6406,7 @@
 		)
 		(property "Value" "STM_PROG"
 			(at 247.65 235.966 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6468,7 +6415,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Harwin:Harwin_M20-89006xx_1x06_P2.54mm_Horizontal"
+		(property "Footprint" "Connector_Harwin:Harwin_M20-89007xx_1x07_P2.54mm_Horizontal"
 			(at 240.03 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -6490,7 +6437,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x06, script generated"
+		(property "Description" "Generic connector, single row, 01x07, script generated"
 			(at 240.03 243.84 0)
 			(hide yes)
 			(show_name no)
@@ -6540,6 +6487,9 @@
 		)
 		(pin "3"
 			(uuid "662181fb-bad6-4f7c-9ebc-0fddf5f67cd5")
+		)
+		(pin "7"
+			(uuid "efdc8950-f5b4-4c1e-b2dd-fd42cc56e038")
 		)
 		(instances
 			(project "TimerRemote"
@@ -6622,6 +6572,83 @@
 			(project "TimerRemote"
 				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
 					(reference "#PWR072")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 254 233.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "41f4899b-d661-4bb6-af27-12725aef2413")
+		(property "Reference" "#PWR021"
+			(at 254 237.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBAT"
+			(at 253.746 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 254 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e82d3537-0b49-42ac-922b-04669345a25c")
+		)
+		(instances
+			(project "TimerRemote"
+				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -6895,121 +6922,6 @@
 			(project "TimerRemote"
 				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
 					(reference "RA1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 160.02 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5b4abc46-19c6-44b0-bcbc-d636a2e5e6fe")
-		(property "Reference" "R22"
-			(at 162.56 107.9499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1M, 1%"
-			(at 162.56 110.4899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 161.036 109.474 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 160.02 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "RES, 1M, 1/20W, 1%, 0402"
-			(at 160.02 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" ""
-			(at 160.02 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C26083"
-			(at 160.02 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" ""
-			(at 160.02 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "a06f7e66-7694-4b45-a690-c3c502fef6d8")
-		)
-		(pin "1"
-			(uuid "16b3d201-47dd-4378-a489-9836d193872f")
-		)
-		(instances
-			(project "TimerRemote"
-				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
-					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -7960,6 +7872,121 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 160.02 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8723eb4e-04a1-48ea-b636-0fb917922cb4")
+		(property "Reference" "R22"
+			(at 162.56 107.9499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k, 1%"
+			(at 162.56 110.4899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 161.036 109.474 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RES, 100k, 1/20W, 1%, 0402"
+			(at 160.02 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 160.02 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 160.02 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 160.02 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "27945031-2145-42d3-be0d-7c6721fd6997")
+		)
+		(pin "1"
+			(uuid "2c62cb08-4952-4580-8a87-21af17219152")
+		)
+		(instances
+			(project "TimerRemote"
+				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 52.07 180.34 0)
 		(unit 1)
@@ -8213,83 +8240,6 @@
 			(project "TimerRemote"
 				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
 					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 254 236.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a832642d-f830-4f74-89a7-d1f35ea45ed6")
-		(property "Reference" "#PWR021"
-			(at 254 240.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBAT"
-			(at 253.746 232.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 254 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 254 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 254 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b253a1b-a250-42c5-b5c1-a5f281fbd4d3")
-		)
-		(instances
-			(project "TimerRemote"
-				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
-					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -10151,6 +10101,121 @@
 			(project "TimerRemote"
 				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
 					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 160.02 99.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f49bac47-cf0d-4632-a3fe-97b374d0d6d3")
+		(property "Reference" "R21"
+			(at 162.56 97.7899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k, 1%"
+			(at 162.56 100.3299 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 161.036 99.314 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "RES, 100k, 1/20W, 1%, 0402"
+			(at 160.02 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 160.02 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
+			(at 160.02 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 160.02 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1ee70aeb-2e88-42f5-bdc3-51db2adde74c")
+		)
+		(pin "1"
+			(uuid "464dd27a-12b0-4f25-b6be-35817c8b1737")
+		)
+		(instances
+			(project "TimerRemote"
+				(path "/a502d111-869c-4ffb-960f-5db266c8a405"
+					(reference "R21")
 					(unit 1)
 				)
 			)
